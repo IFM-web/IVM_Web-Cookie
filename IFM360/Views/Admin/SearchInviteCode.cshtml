@@ -1,0 +1,37 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+    ViewData["Title"] = "Search Invite Code";
+    @inject Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor
+    @inject IFM360.AuthFilter.CookieHelper cookieHelper
+}
+<div class="row px-5">
+    <div class="header text-center mt-5">
+        <img src="data:image/png;base64,@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "Companylogo", false)" alt="head-logo" class="img-fluid" width="20%">
+        <h2>Please login to proceed to the check-in!</h2>
+
+    </div>
+    <div class="row my-3 px-5">
+        <div class="col-md-6 mx-auto my-4">
+           
+
+            <label for="txtphoneno">Enter Invited Code</label>
+            <input type="text"  maxlength="9" id="txtphoneno" class="form-control">
+            <button class="btn form-control my-5" onclick="Getdata()"
+                    style="background-color: #1E3A5F;  color: white;">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content text-center mb-4 text-secondary opacity-75">
+            <p class="fs-6 fw-semibold m-0">Powered by <span>IFM360</span></p>
+            <p class="fs-6 fw-semibold m-0">www.ifm360.in</p>
+        </div>
+
+    </div>
+</div>
+<script src="~/js/InvitedCode.js" asp-append-version="true"></script>
+
+
