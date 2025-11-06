@@ -147,7 +147,7 @@ const varifyopt = async () => {
 
     if (data1[0].MessageID == "1") {
 
-        VarifyModalClose();
+        VarifyModalClose2();
         VarifyModal2();
 
     } else {
@@ -197,6 +197,16 @@ function SaveReg() {
         return;
     }
 
+    if ($("#cPassword").val() != $("#password").val()) {
+        alert("The confirm password must match the password !!")
+        return;
+    }
+
+    let reg = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    if (!reg.test($("#email").val())) {
+        alert("Enter Correct Email Id !");
+    }
+
     const reader = new FileReader();
     reader.onload = function (e) {
         const base64String = e.target.result;
@@ -211,7 +221,7 @@ function SaveReg() {
         const lName = $("#lName").val();
         const fullName = fName + " " + lName;
         const cPassword = $("#cPassword").val();
-
+        
         $.ajax({
             url: localStorage.getItem("Url") + "/Home/SaveRegister",
             type: "POST",

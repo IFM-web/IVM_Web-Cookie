@@ -13,23 +13,17 @@ const GetRecp = () => {
             var result = JSON.parse(resp);
 
             var name = result[0].admin_name.split(" ");
-            $("#RedEmailId").val(result[0].admin_email)
-            $("#mobnumber").val(result[0].admin_mobile)
-            $("#firstname").val(name[0])
-            $("#lastname").val(name[1])
-     
-
-            $("#btnsave").text("Update Compnay  Login")
+            $("#RedEmailId").val(result[0].admin_email);
+            $("#mobnumber").val(result[0].admin_mobile);
+            $("#firstname").val(name[0]);
+            $("#lastname").val(name[1]);   
+            $("#btnsave").text("Update Compnay  Login");
         },
         error: (error) => {
             console.log(error)
         }
-
-
-    });
+            });
 }
-
-
 
 const AddReception = () => {
     let EmailId = $("#RedEmailId").val();

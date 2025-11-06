@@ -12,6 +12,7 @@ const listOfFlags = () => {
         success: (res) => {
            var res = JSON.parse(res);            
             console.log(res);
+
             $("#VmobileNo").prop("checked", res[0].mobile_no_flag);         
             $("#VmobileVerify").prop("checked", res[0].otp_verification_flag);
             $("#VName").prop("checked", res[0].name_flag);
@@ -26,6 +27,10 @@ const listOfFlags = () => {
             $("#DisclaimerBox").prop("checked", res[0].disclaimer_flag);
             $("#LaptopNo").prop("checked", res[0].laptop_Flag);
             $("#VehicleNo").prop("checked", res[0].Vehicle_Flag);
+            $("#fileInputHid").val(res[0].company_logo_url);
+            $("#CompanyName").val(res[0].company_name);
+            $("#imgfile").attr('src', 'data:image/png;base64,' + res[0].company_logo_url);
+
 
         },
         error: (err) => {
@@ -98,6 +103,13 @@ const UpdateFlags = (Flag, val) => {
         },
         success: (res) => {
             var res = JSON.parse(res);
+            if (res[0].MessageId == 1) {
+                alert("Flag Update Successfully !!");
+            }
+            else {
+                alert("Failed to Flag Update !!");
+            }
+         
 
         },
         error: (err) => {

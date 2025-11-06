@@ -52,7 +52,9 @@ _cookieHelper.SetCookie(response, "purpose_flag", row["purpose_flag"].ToString()
                     _cookieHelper.SetCookie(response, "whom_to_meet_flag", row["whom_to_meet_flag"].ToString() ?? ""); 
                     _cookieHelper.SetCookie(response, "name_flag", row["name_flag"].ToString()); _cookieHelper.SetCookie(response, "mobile_no_flag", row["mobile_no_flag"].ToString() ?? "");
                     _cookieHelper.SetCookie(response, "otp_verification_flag", row["otp_verification_flag"].ToString());
-                    _cookieHelper.SetCookie(response, "type_of_visitor_flag", row["type_of_visitor_flag"].ToString() ?? ""); _cookieHelper.SetCookie(response, "temperature_flag", row["temperature_flag"].ToString() ?? ""); _cookieHelper.SetCookie(response, "vehicle_flag", row["vehicle_flag"].ToString() ?? ""); _cookieHelper.SetCookie(response, "laptop_flag", row["laptop_flag"].ToString() ?? "");
+                    _cookieHelper.SetCookie(response, "type_of_visitor_flag", row["type_of_visitor_flag"].ToString() ?? "");
+                    _cookieHelper.SetCookie(response, "temperature_flag", row["temperature_flag"].ToString() ?? ""); _cookieHelper.SetCookie(response, "vehicle_flag", row["vehicle_flag"].ToString() ?? ""); _cookieHelper.SetCookie(response, "laptop_flag", row["laptop_flag"].ToString() ?? "");
+                    _cookieHelper.SetCookie(response, "Masking_Flag", row["Masking_Flag"].ToString());
                 }
             }
               

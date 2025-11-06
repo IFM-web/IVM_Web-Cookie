@@ -26,17 +26,17 @@ let SetImageId = null;
 let currentFacingMode = "environment";
 
 
-const maskname = e => {
-    const val = e.value;
-    const real = $("#txtname").val() || "";  
-    const updated = val.length > real.length
-        ? real + val.slice(-1) 
-        : real.slice(0, -1);   
-    $("#txtname").val(updated);  
-    e.value = updated.replace(/\S+/g, w =>
-        w.length > 2 ? w[0] + "#".repeat(w.length - 2) + w.slice(-1) : w
-    );
-};
+//const maskname = e => {
+//    const val = e.value;
+//    const real = $("#txtname").val() || "";  
+//    const updated = val.length > real.length
+//        ? real + val.slice(-1) 
+//        : real.slice(0, -1);   
+//    $("#txtname").val(updated);  
+//    e.value = updated.replace(/\S+/g, w =>
+//        w.length > 2 ? w[0] + "#".repeat(w.length - 2) + w.slice(-1) : w
+//    );
+//};
 
 
     //  console.log($("#txtname").val());

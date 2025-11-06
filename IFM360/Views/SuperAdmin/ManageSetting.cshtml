@@ -42,18 +42,18 @@
 
         <div class="mt-3">
             <label>Company Logo</label>
-        <img src="data:image/png;base64,@cookieHelper.GetCookie(httpContext.HttpContext.Request,"Companylogo",false)" style="width:70px;" />
+        <img src="" id="imgfile" style="width:70px;" />
         </div>
 
         <div class="mt-3">
             <label>Company Logo</label>
-        <input hidden id="fileInputHid" value="@cookieHelper.GetCookie(httpContext.HttpContext.Request, "Companylogo",false)" />
+        <input hidden id="fileInputHid" class="img-fluid" value="" />
         <input type="file" class="form-control " id="fileInput" name="Company Logo"  />
         </div>
 
         <div class="mt-3">
             <label>Company Name</label>
-        <input type="text" class="form-control " id="CompanyName" name="Company Name" placeholder="Company Name" value="@cookieHelper.GetCookie(httpContext.HttpContext.Request, "CompanyName")" />
+        <input type="text" class="form-control " id="CompanyName" name="Company Name" placeholder="Company Name" value="" />
         </div>
         <div class="mt-3">
         <button class="btn btn-danger" id="uploadBtn">Update</button>
@@ -135,9 +135,11 @@
                         if (data[0].MessageId === 1) {
                             $('#fileInput').val('');
                             $('#CompanyName').val('');
+                          
                         }
-
+                        
                         alert(data[0].MessageString);
+                          listOfFlags();
                     },
                     error: function (err) {
                         console.error(err);

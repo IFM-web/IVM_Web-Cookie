@@ -25,7 +25,16 @@
          
 
             <label for="txtphoneno">Enter Mobile Number </label>
-            <input type="text" oninput="onlynuber(this)" maxlength="10" id="txtphoneno" class="form-control">
+            @if (ViewBag.Masking_Flag == "1")
+            {
+                <input type="text" maxlength="10" autocomplete="off" oninput="maskname(this,'txtphoneno')" id="txtphoneno1" class="form-control">
+                <input type="hidden" maxlength="10" id="txtphoneno" class="form-control">
+            }
+            else
+            {
+                <input type="text" oninput="onlynuber(this)" maxlength="10" id="txtphoneno" class="form-control">
+
+            }
             <input type="hidden" id="otp_varify" value="@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request,"otp_verification_flag")">
             <button class="btn form-control my-5" onclick="SendOTP()"
                     style="background-color: #1E3A5F;  color: white;">
@@ -75,14 +84,14 @@
 
 
 <script type="text/javascript">
-    const onlynuber = (e) => {
-        const regex = /^\d+$/;
-        if (!regex.test(e.value)) {
-            e.value = '';
-        }
+    // const onlynuber = (e) => {
+    //     const regex = /^\d+$/;
+    //     if (!regex.test(e.value)) {
+    //         e.value = '';
+    //     }
 
 
-    }
+    // }
 
     function handleInput(element) {
         element.value = element.value.replace(/[^0-9]/g, '');

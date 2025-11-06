@@ -1,8 +1,11 @@
 using IFM360.AuthFilter;
 using IFM360.Models;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System.Data;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
+using System.Web;
 using VMS_Web.Models;
 
 namespace IFM360.Controllers
@@ -11,6 +14,7 @@ namespace IFM360.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         CommanClass comman = new CommanClass();
+        db_Utility _Utility = new db_Utility();
         CookieHelper cookieHelper;
         public HomeController(ILogger<HomeController> logger, CookieHelper cookieHelper)
         {
@@ -44,16 +48,24 @@ namespace IFM360.Controllers
                     //HttpContext.Session.SetString("companyid", dt.Rows[0]["company_id"].ToString());
                     //HttpContext.Session.SetString("locationid", dt.Rows[0]["location_id"].ToString());
                     //HttpContext.Session.SetString("SessionId", dt.Rows[0]["SessionID"].ToString());
+                    //foreach (var cookie in Request.Cookies.Keys)
+                    //{
+                    //    Response.Cookies.Delete(cookie);
+                    //}
+
+                 
+                 
 
                     cookieHelper.SetCookie(Response, "EmailId", obj.EmailId);
                     cookieHelper.SetCookie(Response, "Password", obj.Password);
                     cookieHelper.SetCookie(Response, "CompanyName", dt.Rows[0]["company_name"].ToString());
-                    cookieHelper.SetCookie(Response, "Companylogo", dt.Rows[0]["company_logo_url"].ToString(),false);
+                   // cookieHelper.SetCookie(Response, "Companylogo", base64, false);
                     cookieHelper.SetCookie(Response, "adminname", dt.Rows[0]["admin_name"].ToString());
                     cookieHelper.SetCookie(Response, "companyid", dt.Rows[0]["company_id"].ToString());
                     cookieHelper.SetCookie(Response, "locationid", dt.Rows[0]["location_id"].ToString());
                     cookieHelper.SetCookie(Response, "SessionId", dt.Rows[0]["SessionID"].ToString());
                     cookieHelper.SetCookie(Response,"UserType", dt.Rows[0]["UserType"].ToString());
+                    
                     if (dt.Rows[0]["UserType"].ToString() == "Admin")
                     {
                         return RedirectToAction("Home", "AdminArea");
@@ -62,7 +74,7 @@ namespace IFM360.Controllers
                     {
                         return RedirectToAction("Home", "SuperAdmin");
                     }
-                    return RedirectToAction("Index", "Admin");
+                    return RedirectToAction("Index","Admin");
                 
                 }
                 else
@@ -77,6 +89,27 @@ namespace IFM360.Controllers
                 return View();
 
         }
+
+        public IActionResult AdminLogout()
+        {
+            foreach (var cookie in Request.Cookies.Keys)
+            {
+                Response.Cookies.Delete(cookie);
+            }
+            return RedirectToAction("Login", "Home");
+
+        }
+
+        public IActionResult SuperLogout()
+        {
+            foreach (var cookie in Request.Cookies.Keys)
+            {
+                Response.Cookies.Delete(cookie);
+            }
+            return RedirectToAction("Login", "Home");
+
+        }
+
         public IActionResult TouchlessRegistration(string Id)
         {
 
@@ -135,8 +168,7 @@ namespace IFM360.Controllers
             {
                 Response.Cookies.Delete(cookie);
             }
-
-            return RedirectToAction("Login");
+            return RedirectToAction("Login", "Home");
         }
 
         public async Task<IActionResult> EmployeeLogout()
@@ -148,6 +180,53 @@ namespace IFM360.Controllers
 
             return RedirectToAction("EmployeeLogin");
         }
+
+        #region Register
+     
+        [HttpPost]
+        public JsonResult SendRegisterOTP(string EmailId, string MobileNo)
+        {
+
+            int opt = new Random().Next(1000, 9999);
+            var ds = _Utility.Fill($"udp_InsertRegistrationOTP @Email='{EmailId}',@Mobile='{MobileNo}',@OTP='{opt}'");
+
+
+            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+        }
+        [HttpPost]
+        public JsonResult ReSendRegisterOTP(string EmailId, string MobileNo)
+        {
+
+            int opt = new Random().Next(1000, 9999);
+            var ds = _Utility.Fill($"udp_ResendRegistrationOTP @Email='{EmailId}',@Mobile='{MobileNo}',@OTP='{opt}'");
+
+
+            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+        }
+
+
+        public JsonResult VerifyRegistrationOTP(string EmailId, string MobileNo, string otp)
+        {
+            var ds = _Utility.Fill($"udp_VerifyRegistrationOTP @Email='{EmailId}',@Mobile='{MobileNo}',@OTP='{otp}'");
+
+
+            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+        }
+        [HttpPost]
+        public JsonResult SaveRegister(string EmailId, string MobileNo, string AName, string APassword, string CName, string Cstate, string CLocatoin, string CAddress, string Clogo)
+        {
+
+            var otp = MobileNo[0] + MobileNo[1] + MobileNo[MobileNo.Length - 2] + MobileNo[MobileNo.Length - 1];
+
+            var base64Data = Regex.Replace(Clogo, @"^data:image\/[a-zA-Z]+;base64,", "");
+            var ds = _Utility.Fill($"udp_UserRegistration @AEmail='{EmailId}',@AMobile='{MobileNo}',@CName='{CName}',@CAddress='{CAddress}',@CLocation='{CLocatoin}',@CState='{Cstate}',@AName='{AName}',@APwd='{APassword}',@DefaultOTP='{otp}',@Logo='{base64Data}'");
+
+
+            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+        }
+
+
+        #endregion
 
         public IActionResult CreatePin() => View();
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

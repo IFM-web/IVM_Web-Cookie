@@ -229,13 +229,33 @@ var onlynuber = (e) => {
 
 
 var masknameany = e => {
+    //return value = e.replace(/\S+/g, w =>
+    //    w.length > 2
+    //        ? w[0] + "#".repeat(w.length - 2) + w[w.length - 1]
+    //        : w
+    //);
     return value = e.replace(/\S+/g, w =>
-        w.length > 2
-            ? w[0] + "#".repeat(w.length - 2) + w[w.length - 1]
-            : w
+        w.split('').map((ch, i) => i % 2 !== 0 ? ch : '#').join('')
     );
     //  console.log($("#txtname").val());
 
+};
+
+const maskname = (e,txtField) => {
+    const val = e.value;
+    const real = $(`#${txtField}`).val() || "";
+    const updated = val.length > real.length
+        ? real + val.slice(-1)
+        : real.slice(0, -1);
+    $(`#${txtField}`).val(updated);
+    //e.value = updated.replace(/\S+/g, w =>
+    //    w.length > 2 ? w[0] + "#".repeat(w.length - 2) + w.slice(-1) : w
+    //);
+
+    let len = val.length;
+    e.value = updated.replace(/\S+/g, w =>
+        w.split("").map((ch, i) => (i % 2 !== 1 && i !== len ? "#" : ch)).join("")
+    );
 };
 
 $('#filterInput').on('keyup', function () {
@@ -290,3 +310,15 @@ $('#filterInput2').on('keyup', function () {
         row.toggle(match);
     });
 });
+
+
+const ShowModelOfcheckbox= () => {
+  
+
+    const modal = new bootstrap.Modal(document.getElementById('exampleModacheckbox'));
+    modal.show();
+}
+
+console.log(localStorage.getItem("Companylogo"));
+
+$(".img-fluid").attr("src", "data:image/png;base64," + localStorage.getItem("Companylogo"));

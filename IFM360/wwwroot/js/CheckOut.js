@@ -60,17 +60,26 @@ const SearchCard = async () => {
 
 }
 
-const maskname = e => {
-    const val = e.value;
-    const real = $("#txtphoneno").val() || "";
-    const updated = val.length > real.length
-        ? real + val.slice(-1)
-        : real.slice(0, -1);
-    $("#txtphoneno").val(updated);
-    e.value = updated.replace(/\S+/g, w =>
-        w.length > 2 ? w[0] + "#".repeat(w.length - 2) + w.slice(-1) : w
-    );
-};
+//const maskname = e => {
+//    const val = e.value;
+//    const real = $("#txtphoneno").val() || "";
+//    const updated = val.length > real.length
+//        ? real + val.slice(-1)
+//        : real.slice(0, -1);
+//    $("#txtphoneno").val(updated);
+//    //e.value = updated.replace(/\S+/g, w =>
+//    //    w.length > 2 ? w[0] + "#".repeat(w.length - 2) + w.slice(-1) : w
+//    //);
+
+//    let len = val.length;
+//    e.value = updated.replace(/\S+/g, w =>
+//        w.split("").map((ch, i)=> (i % 2 === 1 && i !== len ? "#" : ch)).join("")
+//    );
+//};
+
+
+
+
 function showdetails(data, type, phone) {
     const Masking_Flag = $("#Masking_Flag").val();
     console.log(data);

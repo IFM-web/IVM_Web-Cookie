@@ -23,10 +23,13 @@ namespace IFM360.AuthFilter
             var options = new CookieOptions
             {
                 Expires = DateTime.Now.AddDays(30),
+
+                IsEssential = false,
                 HttpOnly = true,
                 Secure = true,
-                IsEssential = true,
-                SameSite = SameSiteMode.Lax
+                SameSite = SameSiteMode.None
+
+
             };
 
             response.Cookies.Append(key, cookieValue.ToString(), options);

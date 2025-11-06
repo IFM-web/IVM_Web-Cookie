@@ -1,11 +1,11 @@
-﻿
+﻿﻿
 @using Newtonsoft.Json
 @{
     ViewData["Title"] = "Repeat Visitor";
     Layout = "~/Views/Shared/_Layout1.cshtml";
     var employeeJson = JsonConvert.SerializeObject(ViewBag.EmployeeList);
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor
-    @inject IFM360.AuthFilter.CookieHelper cookieHelper
+ @inject IFM360.AuthFilter.CookieHelper cookieHelper
 
 }
 <style>
@@ -68,22 +68,24 @@
     color: #111827;
     margin-top: 6px;
     }
+    
+   
 </style>
-<div class="row px-5">
+<div class="row px-3">
     <div class="header my-3">
         <h5 class="text-center">Visitor Details</h5>
     </div>
     <div class="body mb-3">
-
+        <input type="hidden" name="name" id="Masking_Flag" value="@ViewBag.Masking_Flag" />
         <div class="card shadow-sm border-1 rounded-3 p-3 mb-4 text-center" id="detailcard">
             <div class="row align-items-center">
-                @if (cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "visitor_photo_flag") == "1")
+                @if (cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request,"visitor_photo_flag")=="1")
                 {
                     <div class="col-md-3">
                         <img src="" class="img-fluid rounded-3 border" id="VisitorPhoto" alt="Visitor Photo">
                     <small class="text-muted d-block mt-1">Visitor Photo</small>
                 </div>}
-                @if (cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "visitor_id_flag") == "1")
+                @if (cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request,"visitor_id_flag") == "1")
                 {
                     <div class="col-md-3">
                         <img src="" class="img-fluid rounded-3 border" id="VisitorID" alt="Visitor ID">
@@ -91,7 +93,7 @@
                 </div>}
                 <div class="col-md-6 text-md-start text-center">
                     <h5 class="fw-bold mb-1 text-uppercase" id="txtNameHeader"></h5>
-                    <p class="mb-0 text-muted">Mobile Number: <span id="txtphone"></span></p>
+                    <p class="mb-0 text-muted">Mobile Number: <span id="txtphone1"></span></p>
                     <p class="mb-2"><small>Last Visit: <span id="txtLastVIsist"></span></small></p>
                     <button class="btn btn-primary btn-sm" onclick="EditDetails()">Edit Details</button>
                 </div>
@@ -103,17 +105,36 @@
             <div class="row">
                 
                 @{
-
+                    
                     <div class="col-md-6 mb-3 d-none" id="phonefiled">
                         <label for="txtname" class="form-label">Phone Number</label>
-                        <input type="text" id="phoneno" class="form-control text-uppercase" readonly>
+                        @if (ViewBag.Masking_Flag == "1")
+                        {
+                            <input type="text" id="phoneno1" class="form-control text-uppercase" readonly>
+                            <input hidden id="phoneno" class="form-control text-uppercase" readonly>
+                        }
+                        else
+                        {
+                            <input type="text" id="phoneno" class="form-control text-uppercase" readonly>
+                        }
+                       
+                     
                     </div>
 
                     if (ViewBag.name_flag == "1")
                     {
                         <div class="col-md-6 mb-3 d-none" id="namefield">
                             <label for="txtname" class="form-label">Full Name</label>
-                            <input type="text"  id="txtname" name="Full Name" class="mandatory form-control text-uppercase">
+                            @if (ViewBag.Masking_Flag == "1")
+                            {
+                                <input type="text" id="txtname1" oninput="maskname(this,'txtname')" name="Full Name" class="mandatory form-control text-uppercase">
+                                <input  hidden id="txtname" name="Full Name" class="mandatory form-control text-uppercase">
+                            }
+                            else
+                            {
+                                <input  id="txtname" name="Full Name" class="mandatory form-control text-uppercase">
+                            }
+
                         </div>
                     }
                     if (ViewBag.company_name_flag == "1")
@@ -124,7 +145,7 @@
                         </div>
                     }
 
-                    if (ViewBag.card_number_flag != null && ViewBag.card_number_flag.ToString() == "1")
+                    if (ViewBag.whom_to_meet_flag != null && ViewBag.whom_to_meet_flag.ToString() == "1")
 
                     {
                         <div class="col-md-6 mb-3" style="position:relative">
@@ -236,14 +257,18 @@
                     </div>
                     if (ViewBag.disclaimer_flag == "1")
                     {
-                        <div class="col-md-6 my-3">
-                            <label class="form-control d-flex gap-3">
-                                <input type="checkbox" id="terms" style="width: 25px;" />
-                                <p class="checkbox-text m-0 " style="font-size: smaller;">
-                                    By clicking the checkbox you accept all terms and conditions.
-                                </p>
-                            </label>
-                        </div>
+                        <div class="col-md-12 mb-4   d-flex">
+                       <input type="checkbox" id="terms" style="width: 20px;" />                  
+                       
+                        <p class="checkbox-text mt-3" style="margin-left:10px; "  >
+                            By clicking the checkbox you accept all <a  style="cursor:pointer; text-decoration:underline;color:blue" onclick="ShowModelOfcheckbox()">  terms and conditions.</a>
+                                       
+                        </p> 
+                              
+                  
+                                
+                </div>
+                       
                     }
                 }
 
@@ -278,8 +303,8 @@
         </div>
     </div>
 </div>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
 
     const employees = @Html.Raw(employeeJson);
@@ -335,4 +360,3 @@
 </script>
 
 <script src="~/js/Repeatvisitor.js" asp-append-version="true"></script>
-

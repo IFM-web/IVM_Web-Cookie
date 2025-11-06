@@ -81,14 +81,16 @@
                     {
                         <div class="col-md-6 mb-3">
                             <label for="txtname"  class="form-label">Full Name</label>
-                            <input type="text" disabled id="txtname" name="Full Name" class="form-control text-uppercase mandatory">
+                            <input type="text" disabled id="txtname1" name="Full Name" class="form-control text-uppercase mandatory">
+                            <input type="text" disabled  id="txtname" name="Full Name" class="form-control text-uppercase mandatory d-none">
                         </div>
                     }
                     if (ViewBag.mobile_no_flag == "1")
                     {
                         <div class="col-md-6 mb-3">
                             <label for="txtPhone"  class="form-label">Phone Number</label>
-                            <input type="text" disabled id="txtphone"  name="Phone Number" class="form-control mandatory text-uppercase">
+                            <input type="text" disabled id="txtphone1"  name="Phone Number" class="form-control mandatory text-uppercase">
+                            <input type="text" disabled id="txtphone" name="Phone Number" class="form-control mandatory text-uppercase d-none">
                         </div>
                     }
                     if (ViewBag.company_name_flag == "1")
@@ -99,7 +101,7 @@
                         </div>
                     }
 
-                    if (ViewBag.card_number_flag != null && ViewBag.card_number_flag.ToString() == "1")
+                    if (ViewBag.whom_to_meet_flag != null && ViewBag.whom_to_meet_flag.ToString() == "1")
 
                     {
                         <div class="col-md-6 mb-3" style="position:relative">
@@ -214,15 +216,16 @@
 
                     if (ViewBag.disclaimer_flag == "1")
                     {
-                        <div class="row">
-                            <div class="col-12 my-3">
-                                <label class="form-control d-flex gap-3">
-                                    <input type="checkbox" id="terms" name="Checked Terms" class="mandatory" style="width: 25px;" />
-                                    <p class="checkbox-text m-0 " style="font-size: smaller;">
-                                        By clicking the checkbox you accept all terms and conditions.
-                                    </p>
-                                </label>
-                            </div>
+                        <div class="col-md-12 mb-4   d-flex">
+                            <input type="checkbox" id="terms" style="width: 20px;" />
+
+                            <p class="checkbox-text mt-3" style="margin-left:10px; ">
+                                By clicking the checkbox you accept all <a style="cursor:pointer; text-decoration:underline;color:blue" onclick="ShowModelOfcheckbox()">  terms and conditions.</a>
+
+                            </p>
+
+
+
                         </div>
                     }
                 }

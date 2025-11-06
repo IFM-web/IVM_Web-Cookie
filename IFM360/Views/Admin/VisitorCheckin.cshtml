@@ -82,17 +82,47 @@
 
                      if (ViewBag.name_flag == "1")
                     {
-                        <div class="col-md-6 mb-3">
-                            <label for="txtname" class="form-label">Full Name</label>
-                            <input type="text" id="txtname" name="Full Name" class="form-control text-uppercase mandatory">
-                        </div>
+                        if (ViewBag.Masking_Flag == "1")
+                        {
+                            <div class="col-md-6 mb-3">
+                                <label for="txtname" class="form-label">Full Name</label>
+                                <input type="text" id="txtname1" autocomplete="off" oninput="maskname(this,'txtname')" name="Full Name" class="form-control text-uppercase mandatory">
+                                <input hidden id="txtname" name="Full Name" class="form-control text-uppercase mandatory">
+                            </div>
+
+                        }
+                        else
+                        {
+                            <div class="col-md-6 mb-3">
+                                <label for="txtname" class="form-label">Full Name</label>
+                                <input type="text" id="txtname" name="Full Name" class="form-control text-uppercase mandatory">
+                            </div>
+                        }
                     }
                     if (ViewBag.mobile_no_flag == "1")
                     {
-                        <div class="col-md-6 mb-3">
-                            <label for="txtname" class="form-label">Phone Number</label>
-                        <input type="text" disabled id="txtPhone" name="Phone Nuber" class="form-control text-uppercase mandatory">
-                    </div>}
+                        if (ViewBag.Masking_Flag == "1")
+                        {
+                            <div class="col-md-6 mb-3">
+                                <label for="txtname" class="form-label">Phone Number</label>
+
+                                <input type="text" disabled id="txtPhonehid" name="Phone Nuber" class="form-control text-uppercase mandatory">
+                                <input type="text" hidden id="txtPhone" name="Phone Nuber" class="form-control text-uppercase mandatory">
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-md-6 mb-3">
+                                <label for="txtname" class="form-label">Phone Number</label>
+
+                                <input type="text" disabled id="txtPhone" name="Phone Nuber" class="form-control text-uppercase mandatory">
+
+                            </div>
+
+
+                        }
+                    
+                    }
                     if (ViewBag.company_name_flag == "1")
                     {
                         <div class="col-md-6 mb-3">
@@ -101,7 +131,7 @@
                         </div>
                     }
 
-                    if (ViewBag.card_number_flag != null && ViewBag.card_number_flag.ToString() == "1")
+                    if (ViewBag.whom_to_meet_flag != null && ViewBag.whom_to_meet_flag.ToString() == "1")
 
                     {
                         <div class="col-md-6 mb-3" style="position:relative">
@@ -214,15 +244,16 @@
                
                 if (ViewBag.disclaimer_flag == "1")
                 {
-                    <div class="row">
-                <div class="col-12 my-3">
-                    <label class="form-control d-flex gap-3">
-                        <input type="checkbox" id="terms" style="width: 25px;" />
-                        <p class="checkbox-text m-0" style="font-size: smaller;">
-                            By clicking the checkbox you accept all terms and conditions.
-                        </p>
-                    </label>
-                </div>
+                        <div class="col-md-12 mb-4   d-flex">
+                            <input type="checkbox" id="terms" style="width: 20px;" />
+
+                            <p class="checkbox-text mt-3" style="margin-left:10px; ">
+                                By clicking the checkbox you accept all <a style="cursor:pointer; text-decoration:underline;color:blue" onclick="ShowModelOfcheckbox()">  terms and conditions.</a>
+
+                            </p>
+
+
+
                         </div>
                 }
                 }

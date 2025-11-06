@@ -13,8 +13,8 @@ const UpcomingDetails = async () => {
         .then(data => {
             document.getElementById("loader").style.display = "none";
         let tr = "";
-        let i = 1;
-
+            let i = 1;
+            console.log(data);
         for (var e of data) {
             tr += `
              <tr>
@@ -30,13 +30,19 @@ const UpcomingDetails = async () => {
                         <td><span class="">${e.Temperature == 'null' ? '' : e.Temperature = 'undefined' ? '' : e.Temperature}</span></td>
                         <td>${e.visitor_checkIn}</td>
                         <td><span class="badge ${e.visitor_status == "Accepted" ? 'bg-success' : e.visitor_status == "Wait" ? 'bg-warning':'bg-danger'}">${e.visitor_status}</span></td>
-                        <td><span class="badge ${e.is_from_reception == 0 ? 'bg-success' : 'bg-danger'} ">${e.is_from_reception == 0 ? 'Yes' :'No'}</span></td>
-                        <td>
-                            <button class="btn btn-success btn-sm px-3" onclick="Accept('${e.visitor_id}')" >Accept</button>
+                        <td><span class="badge ${e.is_from_reception == 0 ? 'bg-success' : 'bg-danger'} ">${e.is_from_reception == 0 ? 'Yes' : 'No'}</span></td>
+                        ${
+                e.visitor_status == "Wait" && e.visitor_checkOut=="" ?  `<td>
+                        <button class="btn btn-success btn-sm px-3" onclick = "Accept('${e.visitor_id}')"> Accept</button>
                         </td>
                         <td>
                             <button class="btn btn-danger btn-sm px-3" onclick="Reject('${e.visitor_id}')"  >Reject</button>
                         </td>
+                        <td>
+                            <button class="btn btn-danger btn-sm px-3 "  onclick="checkOut('${e.visitor_id}')"  >CheckOut</button>
+                        </td>`: `<td></td>` 
+                        }
+                        
                     </tr>
 
             `;
@@ -73,6 +79,15 @@ const Reject = async (Id) => {
         });
 }
 
+const checkOut = async (visitorid) => {
+    const response = await fetch(`https://ifm360.in/ivmapi/api/VisitorDashboard/VisitorCheckout?emailID=ifmrecp%40gmail.com&password=Admin%40123&Visitorid=${visitorid}`);
+    const data = await response.json();
+    if (data[0].status == 'success') {
+      
+        alert(data[0].message)
+        UpcomingDetails();
+    }
+}
 
 function showImageModal(imageUrl) {
     document.getElementById('modalImage').src = imageUrl;
@@ -80,4 +95,4 @@ function showImageModal(imageUrl) {
     modal.show();
 }
 
-setInterval(UpcomingDetails, 10000)
+setInterval(UpcomingDetails, 60000)

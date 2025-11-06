@@ -94,3 +94,46 @@ body {
     scrollbar-width: thin;
     scrollbar-color: #1E3A5F #f1f1f1 !important;
 }
+
+
+.moredetails {
+    position: absolute;
+    right: 28rem;
+
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 2;
+}
+.disclaimerbox {
+    max-width: 80vw !important;
+}
+@media (max-width:768px) {
+    .disclaimerbox {
+        width: 100vw !important;
+        border: none;
+    }
+
+    .moredetails {
+        position: absolute;
+        right: 1rem;
+        margin-top: 20px;
+        cursor:pointer;
+        font-weight: bold;
+        line-height: 2;
+    }
+}
+@media (max-width:1068px) {
+    .disclaimerbox {
+        width: 80vw !important;
+        border: none;
+    }
+
+    .moredetails {
+        position: absolute;
+        right: 4rem;
+     
+        cursor: pointer;
+        font-weight: bold;
+        line-height: 2;
+    }
+}

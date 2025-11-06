@@ -11,6 +11,7 @@
         @* <h5 class="text-center">Check Out</h5> *@
     </div>
     <div class="top-header text-center mt-2">
+        
         <img src="data:image/png;base64,@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "Companylogo", false)" alt="head-logo" class="img-fluid" width="20%">
     </div>
     <div id="checkDetails">
@@ -25,7 +26,17 @@
         <div class="col-md-6 mx-auto my-md-4
                         ">
             <label for="txtphoneno">Enter Mobile Number </label>
-            <input type="text" id="txtphoneno" class="form-control">
+                @if (@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "Masking_Flag") == "1")
+                {
+                    <input type="tel" id="txtphoneno1" autocomplete="off" maxlength="10" oninput="maskname(this,'txtphoneno')" class="form-control">
+                    <input type="hidden" id="txtphoneno" class="form-control">
+                }
+                else
+                {
+                    <input type="tel" id="txtphoneno" pattern="\d*"
+                           maxlength="10" class="form-control" inputmode="numeric" title="Please enter a 10-digit phone number">
+
+                }
             <button onclick="SearchPhone()" class="btn form-control my-5"
                     style="background-color: #1E3A5F;  color: white;">
                 Continue

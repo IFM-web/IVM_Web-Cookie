@@ -78,14 +78,17 @@ const getexcel=()=>{
     XLSX.writeFile(workbook, "All Visitor Data.xlsx");
 }
 
-const ExcelDownload =()=>{
+const ExcelDownload = () => {
     const table = document.getElementById("data-table");
-
+    const startDate = $('#startDate').val();
+    const endDate = $('#endDate').val();
+    const [year, month, day] = startDate.split("-");
+    const [eyear, emonth, eday] = endDate.split("-");
+ 
     const workbook = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
 
-    XLSX.writeFile(workbook, "Visitor Data.xlsx");
+    XLSX.writeFile(workbook, `Visitor Data ${day}-${month}-${year}  ${eday}-${emonth}-${eyear}.xlsx`);
 }
-
 
 const GetDataist = async () => {
     const startDate = $('#startDate').val();

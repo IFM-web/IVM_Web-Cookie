@@ -52,12 +52,7 @@ const GetAllData = async () => {
             Status: e.Status,
 
             Remark: e.Remarks,
-
-
-
             ...(flgs.laptop_flag == 1 && { ["Laptop Serial No"]: e.LaptopSerialNo }),
-
-
 
         }))
         //console.log(newArr)
@@ -80,10 +75,13 @@ const getexcel=()=>{
 
 const ExcelDownload =()=>{
     const table = document.getElementById("data-table");
-
+    const startDate = $('#startDate').val();
+    const endDate = $('#endDate').val();
+    const [year, month, day] = startDate.split("-");
+    const [eyear, emonth, eday] = endDate.split("-");
     const workbook = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
 
-    XLSX.writeFile(workbook, "Visitor Data.xlsx");
+    XLSX.writeFile(workbook, `Visitor Data ${day}-${month}-${year}  ${eday}-${emonth}-${eyear}.xlsx`);
 }
 
 

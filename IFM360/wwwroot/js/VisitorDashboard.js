@@ -16,7 +16,7 @@ const DashboardList = async () => {
        // console.log(data);
         const response2 = await fetch(`https://ifm360.in/ivmapi/api/FirstTimeVisitor/AppSetupflags?emailID=${EmailId}&password=${Password}`);
         const data2 = await response2.json();
-       // console.log(data2[0])
+        console.log(data2[0])
         if (data2.length == 0) {
             alert("Data Not Found !!");
             return;
@@ -292,4 +292,4 @@ $('#filterInput').on('keyup', function () {
 function Refresh() {
     DashboardList();
 }
-setInterval(DashboardList,10000)
+setInterval(DashboardList,60000)

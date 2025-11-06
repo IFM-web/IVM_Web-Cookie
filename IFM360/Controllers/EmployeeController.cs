@@ -9,15 +9,31 @@ namespace IFM360.Controllers
     public class EmployeeController : Controller
     {
         CommanClass comman = new CommanClass();
-
-        CookieHelper cookie;
-        public EmployeeController(CookieHelper cookieHelper)
+        db_Utility _db = new db_Utility();
+       private readonly CookieHelper cookie;
+      private readonly  IHttpContextAccessor _httpContext;
+        public EmployeeController(CookieHelper cookieHelper, IHttpContextAccessor _httpContext)
         {
             this.cookie = cookieHelper;
+            this._httpContext = _httpContext;
         }
         public async Task<IActionResult> Upcoming()
         {
-            return View();
+            var request = _httpContext.HttpContext.Request;
+            var dataTable = _db.Fill($"exec udp_GetNotificationsSA2 '{cookie.GetCookie(request, "EmpEmailId")}'");
+            if (dataTable.Tables.Count > 0)
+            {
+                ViewBag.combinedMessage = string.Join("  ", dataTable.Tables[0].AsEnumerable()
+                                        .Select(r => r["Notification"].ToString()));
+            }
+            else
+            {
+                ViewBag.combinedMessage = "";
+            }
+
+
+
+                return View();
         }
         public async Task<IActionResult> InviteVisitors()
         {

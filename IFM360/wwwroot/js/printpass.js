@@ -40,9 +40,6 @@
         }, 500); // Wait 0.5 sec to ensure styles are applied
     }
 
-
-
-
 let data = JSON.parse(sessionStorage.getItem("Userdata"));
 console.log(data);
 

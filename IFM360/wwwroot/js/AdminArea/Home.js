@@ -4,12 +4,7 @@
 
 const DashboardList = async () => {
     document.getElementById("loader").style.display = "flex";
-    let EmailId = $("#EmailId").val();
-    let Password = $("#Password").val();
-    if (EmailId == "") {
-        alert("Session Expired, Please Login Again !!");
-        window.location.reload();
-    }
+   
     try {
         const response = await fetch(localStorage.getItem("Url")+`/AdminArea/GetAppSettingAdmin`);
         const data1 = await response.json();

@@ -5,6 +5,7 @@ using Newtonsoft.Json;
 using System.Data;
 using VMS_Web.Models;
 using IFM360.AuthFilter;
+using Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http;
 namespace IVM_WEV.Controllers
 {
     [ServiceFilter(typeof(AuthenticationFilter))]
@@ -13,15 +14,32 @@ namespace IVM_WEV.Controllers
         IConfiguration _config;
         CookieHelper cookieHelper;
         CommanClass comman = new CommanClass();
- 
+        IHttpContextAccessor httpContext;
 
-        public AdminController(IConfiguration configuration, CookieHelper cookieHelper)
+        public AdminController(IConfiguration configuration, CookieHelper cookieHelper, IHttpContextAccessor Context)
         {
             _config = configuration;
             this.cookieHelper = cookieHelper;
+            httpContext = Context;
         }
         public async Task<IActionResult> Index()
         {
+        
+            string apiUrl = $"https://ifm360.in/ivmapi/api/ReceptionLogin/Login?emailID={cookieHelper.GetCookie(httpContext.HttpContext.Request, "EmailId")}&password={ cookieHelper.GetCookie(httpContext.HttpContext.Request, "Password")}";
+
+            string base64string = "";
+            DataTable dt = await comman.Fill(apiUrl);
+            if (dt.Rows.Count != 0)
+            {
+                string mes = dt.Rows[0][0].ToString();
+                if (mes != "fail")
+
+                {
+                    base64string = dt.Rows[0]["company_logo_url"].ToString();
+
+                }
+            }
+            ViewBag.base64string = base64string;
 
             ViewBag.otp_verification_flag = cookieHelper.GetCookie(Request, "otp_verification_flag");
 
@@ -40,6 +58,8 @@ namespace IVM_WEV.Controllers
             ViewBag.Emailid = cookieHelper.GetCookie(Request, "EmailId");
             ViewBag.Password = cookieHelper.GetCookie(Request, "Password");
             ViewBag.otp_verification_flag = cookieHelper.GetCookie(Request, "otp_verification_flag");
+            ViewBag.Masking_Flag = cookieHelper.GetCookie(Request, "Masking_Flag");
+         
             return View();
         }
             
@@ -64,7 +84,7 @@ namespace IVM_WEV.Controllers
             ViewBag.temperature_flag = cookieHelper.GetCookie(Request, "temperature_flag");
             ViewBag.vehicle_flag = cookieHelper.GetCookie(Request, "vehicle_flag");
             ViewBag.laptop_flag = cookieHelper.GetCookie(Request, "laptop_flag");
-                  
+            ViewBag.Masking_Flag = cookieHelper.GetCookie(Request, "Masking_Flag");
 
             var employees = new List<Employee>();
             string ApiEmployee = $"https://ifm360.in/ivmapi/api/FirstTimeVisitor/GetEmployeeList?LocationID={cookieHelper.GetCookie(Request, "locationid")}"
@@ -142,7 +162,7 @@ namespace IVM_WEV.Controllers
                 TempData["Message"] = "This  Feature is Disabled";
                 return RedirectToAction("Index");
             }
-         
+            ViewBag.Masking_Flag = cookieHelper.GetCookie(Request, "Masking_Flag");
             return View();
         }
 
@@ -185,6 +205,7 @@ namespace IVM_WEV.Controllers
             ViewBag.temperature_flag = cookieHelper.GetCookie(Request, "temperature_flag");
             ViewBag.vehicle_flag = cookieHelper.GetCookie(Request, "vehicle_flag");
             ViewBag.laptop_flag = cookieHelper.GetCookie(Request, "laptop_flag");
+            ViewBag.Masking_Flag = cookieHelper.GetCookie(Request, "Masking_Flag");
             ViewBag.EmailId = EmailId;
             ViewBag.Password = Password;
 
@@ -253,6 +274,7 @@ namespace IVM_WEV.Controllers
 
         public IActionResult PreInvitedDashboard()
         {
+            ViewBag.Masking_Flag = cookieHelper.GetCookie(Request, "Masking_Flag");
             return View();
         }
        

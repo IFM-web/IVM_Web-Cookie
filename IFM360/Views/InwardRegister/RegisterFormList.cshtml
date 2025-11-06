@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewData["Title"] = "RegisterForm List";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="row px-5">
+    <div class="header my-3">
+        <h5>Post/Courier Inward Register</h5>
+    </div>
+    <div class="body mb-3">
+        <div class="row">
+
+            <a class="btn btn-myColor" href="~/InwardRegister/RegisterForm">Add New</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Inward No</th>
+                <th>Name of the Sender</th>
+                <th>Sender’s Address</th>
+                <th>Contents in Short</th>
+                <th>Remarks</th>
+                <th>Handover to &amp; Sign of Concern Person</th>
+             
+            </tr>
+        </thead>
+                <tbody id="tableBody">
+                    <!-- Dynamic rows go here -->
+                </tbody>
+    </table>
+    </div>
+    </div>
+    </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script defer src="~/js/Register/RegisterList.js" asp-append-version="true"></script>

@@ -60,14 +60,6 @@ const addNewVisitor = async () => {
 }
 
 
-const onlynuber = (e) => {
-    const regex = /^\d+$/;
-    if (!regex.test(e.value)) {
-        e.value = '';
-    }
-
-}
-
 const typeofvisitor = async () => {
     let EmailId = $("#EmailId").val();
 
