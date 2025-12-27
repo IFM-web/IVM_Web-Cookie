@@ -9,6 +9,8 @@ using NPOI.HSSF.UserModel;
 using NPOI.SS.Formula.Functions;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -272,6 +274,60 @@ namespace IFM360.Controllers
             return Json(JsonConvert.SerializeObject(ds.Tables[0]));
         }
 
+        [HttpGet]
+        public IActionResult GeneratePDF(string Sdate, string Edate)
+        {
+
+            QuestPDF.Settings.License = LicenseType.Community;
+            List<Records> list = new List<Records>();
+
+            var ds = _db.Fill($"udp_GetDateRangeVisitorListAdmin @BranchEmail='{Emailid}',@BranchPassword='{Password}',@FromDate='{Sdate}',@ToDate='{Edate}'");
+
+            foreach (DataRow item in ds.Tables[0].Rows)
+            {
+                int i = 1;
+                var data = new Records
+                {
+                    SrNo = i,
+                    HostName = item["WhomToMeetName"].ToString(),
+                    HostPhone = item["Mobile"].ToString(),
+                    GuestCompany = item["visitor_company"].ToString(),
+                    GuestPhone = item["visitor_phone"].ToString(),
+                    GuestName = item["visitor_name"].ToString(),
+                    CheckOutTime = item["visitor_checkOut"].ToString(),
+                    CheckInTime = item["visitor_checkIn"].ToString(),
+                    TypeOfVisitor = item["TypeOfVisitor"].ToString(),
+                    CardNo = item["card_id"].ToString(),
+                    VehicleNo = item["VehicleNo"].ToString(),
+                    Invited = item["WhomToMeetName"].ToString(),
+                    Office = item["Office"].ToString(),
+
+                };
+                list.Add(data);
+                i++;
+
+
+            }
+
+
+
+            var document = new ProductTablePDF(list);
+          
+            byte[] pdfBytes = document.GeneratePdf();
+
+            return File(
+                pdfBytes,
+                "application/pdf",
+                "products.pdf"
+            );
+
+           
+
+        }
+
+
+
+
 
         [HttpPost]
         public ActionResult ImportExcel()
@@ -388,6 +444,12 @@ namespace IFM360.Controllers
                 }
                 return Json(JsonConvert.SerializeObject(status));
             }
+
+            
+
+
+
+
             catch (ExternalException ex)           {
 
                                return Json(JsonConvert.SerializeObject(new[] { new { Meassge = (ex.Message) } }));

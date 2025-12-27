@@ -233,3 +233,37 @@ const GetDataistStatus = async (Flag) => {
         document.getElementById("loader").style.display = "none";
     }
 }
+
+
+
+
+
+
+
+function downloadPdf() {
+    const startDate = $('#startDate').val();
+    const endDate = $('#endDate').val();
+    fetch(`/AdminArea/GeneratePDF?Sdate=${startDate}&&Edate=${endDate}`, {
+        method: 'GET'
+    })
+    .then(response => {
+        if (!response.ok)
+            throw new Error('Failed to generate PDF');
+
+        return response.blob();
+    })
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'products.pdf';
+        document.body.appendChild(a);
+        a.click();
+
+        a.remove();
+        window.URL.revokeObjectURL(url);
+    })
+    .catch(error => console.error(error));
+}
+
