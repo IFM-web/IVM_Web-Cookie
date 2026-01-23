@@ -319,6 +319,6 @@ const ShowModelOfcheckbox= () => {
     modal.show();
 }
 
-console.log(localStorage.getItem("Companylogo"));
+//console.log(localStorage.getItem("Companylogo"));
 
-$(".img-fluid").attr("src", "data:image/png;base64," + localStorage.getItem("Companylogo"));
+$(".img-fluid ").attr("src", "data:image/png;base64," + localStorage.getItem("Companylogo"));

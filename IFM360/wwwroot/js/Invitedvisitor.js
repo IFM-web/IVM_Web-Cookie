@@ -5,13 +5,13 @@ $(document).ready(() => {
     Purposeofvisitor();
     
     const userdata = JSON.parse(sessionStorage.getItem("Invitedata"))
- 
+    let Masking_Flag = $("#Masking_Flag").val();
     setTimeout(function () {
         $("#txtname").val(userdata.GuestName)
-        $("#txtname1").val(masknameany(userdata.GuestName))
+        $("#txtname1").val(Masking_Flag=='1'?masknameany(userdata.GuestName):userdata.GuestName)
         $("#txtcompany").val(userdata.GuestCompany)
         $("#txtphone").val(userdata.GuestPhone)
-        $("#txtphone1").val(masknameany(userdata.GuestPhone))
+        $("#txtphone1").val(Masking_Flag == '1' ? masknameany(userdata.GuestPhone) : userdata.GuestPhone)
         $("#typeofvisitor").val(userdata.GuestType)
         $("#Purposetovisit").val(userdata.GuestPurpose)
         $("#txtWhomeMeet").val(userdata.employeeId)
