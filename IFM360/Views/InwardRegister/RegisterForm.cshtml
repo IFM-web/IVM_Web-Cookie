@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Register Form";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="row px-5">
+    <div class="header my-3">
+        <h5 class="text-center">Register Form</h5>
+    </div>
+    <div class="body mb-3">
+        <div class="row">
+
+            <input type="hidden" name="name" id="Id" value="@ViewBag.Id" />
+            <div class="mb-3 col-md-6">
+                <div class="form-group">
+                    <label for="visitorName" class="">Date</label>
+                    <input type="date" id="Inward_date" name="Date" class="form-control mandatory" />
+                </div>
+            </div>
+
+            <div class="mb-3 col-md-6">
+                <div class="form-group">
+                    <label for="Inward No" class="form-label>">Inward No</label>
+                    <input type="text" id="Inward_no" name="Inward No" class="form-control mandatory" />
+                </div>
+            </div>
+
+            <div class="mb-3 col-md-6">
+                <div class="form-group">
+                    <label for="Name of the Sender" class="form-label>">Name of the Sender</label>
+                    <input type="text" id="Sender_name" name="Name of the Sender" class="form-control mandatory" />
+                </div>
+            </div>
+
+            <div class="mb-3 col-md-6">
+                <div class="form-group">
+                    <label for="Sender’s Address" class="form-label>">Sender’s Address</label>
+                    <input type="text" id="Sender_address" name="Sender’s Address" class="form-control mandatory" />
+                </div>
+            </div>
+            <div class="mb-3 col-md-6">
+                <div class="form-group">
+                    <label for="Contents in Short" class="form-label>">Contents in Short</label>
+                    <input type="text" id="Contents_short" name="Contents in Short" class="form-control mandatory" />
+                </div>
+            </div>
+            <div class="mb-3 col-md-6">
+                <div class="form-group">
+                    <label for="Remarks" class="form-label>">Remarks</label>
+                    <input type="text" id="Remarks" name="Remarks" class="form-control mandatory" />
+                </div>
+            </div>
+            <div class="mb-3 col-md-6">
+                <div class="form-group">
+                    <label for="Handover to & Sign of Concern Person" class="form-label>">Handover to & Sign of Concern Person</label>
+                    <input type="text" id="Handover_to" name="Handover to & Sign of Concern Person" class="form-control mandatory" />
+                </div>
+            </div>
+            <div class="col-12">
+                @if (ViewBag.Id == null)
+                {
+                    <button onclick="insertPostCourier()" class="btn btn-success">Submit</button>
+                }
+                <button onclick="insertPostCourier()" class="btn btn-success">Update</button>
+                <a class="btn btn-myColor" href="~/InwardRegister/RegisterFormList">Back</a>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script defer src="~/js/Register/RegisterForm.js" asp-append-version="true"></script>
+

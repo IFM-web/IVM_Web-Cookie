@@ -1,0 +1,272 @@
+﻿@model VMS_Web.Models.login;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <!-- Meta-Information -->
+    <title>User Login - iVM360</title>
+    <meta charset="utf-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="~/Images/logo.png" type="image/x-icon">
+    <!-- Vendor: Bootstrap Stylesheets http://getbootstrap.com -->
+    <!-- Our Website CSS Styles -->
+    @* <link href="~/css/bootstrap.min.css" rel="stylesheet" /> *@
+    <link href="~/css/icons.css" rel="stylesheet" />
+    <link href="~/css/sass.css" rel="stylesheet" />
+    <link href="~/css/main.css" rel="stylesheet" />
+    <link href="~/css/responsive.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="~/upload/logo/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .account-form input[type="text"], .account-form input[type="password"] {
+    border: 1px solid #e6eaea;
+    
+    -webkit-border-radius: 30px;
+    -moz-border-radius: 30px;
+    -ms-border-radius: 30px;
+    -o-border-radius: 30px;
+    border-radius: 30px;
+
+    float: left;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    padding: 13px 30px;
+    /*width: 71%;*/
+    width: 100%;
+}
+a{
+    text-decoration:none;
+}
+    </style>
+</head>
+
+<body>
+
+
+    <div class="account-user-sec" style="overflow-y: auto;">
+        <div class="account-sec">
+            <div class="account-top-bar">
+                <div class="container">
+                    <div class="logo">
+
+                        <a href="#/" title="">
+                            <img src="~/upload/logo/logo.png" style="width: 10%; margin-top: -4%; margin-bottom: -4%;" />&nbsp;&nbsp;
+                            <span style="color: blue; font-size: large;">iVM</span>
+                            <span style="color: red; font-size: large;">360</span>
+                        </a>
+                    </div>
+                    <ul class="account-header-link">
+                        <li><a title="" href="~/Home/Register">Register</a></li>
+                        <li><a title="" href="~/Home/Login">Login</a></li>
+                        <li><a title="">Schedule a Demo</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="acount-sec">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="contact-sec">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="widget-title">
+                                            <h3>User Registration</h3>
+                                            <span>Please enter the below details</span>
+                                        </div>
+                                        <!-- Widget title -->
+                                        <div class="account-form">
+                                            <div  id="ctl00" class="ng-pristine ng-valid">
+                                                
+
+                                                
+                                                <div id="reg1" class="row">
+                                                    <div class="col-md-6 feild" style="top:0px;left:0px;">
+                                                        <input name="Email Id" type="text" id="email" class="input-style mandatory" placeholder="Work Email ID" maxlength="50" required="">
+                                                        <span id="messageEmail"></span>
+                                                    </div>
+                                                    <div class="col-md-6 feild" style="top:0px;left:0px;">
+                                                        <input name="Mobile" class="mandatory" type="text" id="mobile" placeholder="Mobile Number" maxlength="10" oninput=onlynuber(this) minlength="10" required="">
+                                                        <span id="messageMobile"></span>
+                                                    </div>
+                                                    <div class="col-md-6 feild" style="top:0px;left:0px;">
+                                                        <input name="First Name" class="mandatory" type="text" id="fName" placeholder="First Name" maxlength="20" minlength="2" required="">
+                                                    </div>
+                                                    <div class="col-md-6 feild" style="top:0px;left:0px;">
+                                                        <input name="Last Name" class="mandatory" type="text" id="lName" placeholder="Last Name" maxlength="20" minlength="2" required="">
+                                                    </div>
+                                                    <div class="col-md-6 feild" style="top:0px;left:0px;">
+                                                        <input name="Password" class="mandatory" type="password" id="password" placeholder="Password" maxlength="20" minlength="8" >
+                                                    </div>
+                                                    <div class="col-md-6 feild" style="top:0px;left:0px;">
+                                                        <input name="Confirm Password" type="password" id="cPassword" placeholder="Confirm Password" class="mandatory" >
+                                                        <span id="messagePassword"></span>
+                                                    </div>
+                                                    <div class="col-md-12" style="top:0px;left:0px;width:100%">
+                                                        <label style="font-size: 12px;color: brown; font-weight: 600;">
+                                                            Password must contain atleast 1 Capital Alphabet, 1 Number, 1 Special Character and Minimum 8 Character long.
+                                                        </label>
+                                                    </div>
+                                                    <div class="feild col-md-6" style="float: right; margin-right: -30%;top:0px;left:0px;width:50%">
+                                                        <input type="submit" name="Regfun1" value="Next" onclick="SendOTP()" id="Regfun1" style="    background: darkslateblue;
+    color: white;
+    padding: 5px 29px;
+    border: none;
+    border-radius: 17px;">
+                                                    </div>
+                                                </div>
+
+
+
+
+                                            </div>
+                                        </div>
+                                        <div class="more-option">
+                                            <span>OR</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="creat-an-account">
+                                            <span>Do you have an account?</span>
+                                            <a href="~/Home/Login" title="" style="background: darkslateblue;">Login Now</a>
+
+                                        </div>
+                                        <!-- Create an account -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <div class="container">
+                    <p>©@DateTime.Now.Year  V19 Softech Pvt. Ltd.  </p>
+                </div>
+            </footer>
+        </div>
+        <!-- Account Sec -->
+    </div>
+
+
+    <div class="modal fade" id="VarifyModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="ModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <h3>Please Verify OTP Sent To Your Number</h3>
+
+                    <div class="otp d-flex justify-content-between gap-2 mt-3 mx-2">
+                        <input type="text" id="otp1" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="1" onkeydown="handleBackspace(this, event)">
+                        <input type="text" id="otp2" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="2" onkeydown="handleBackspace(this, event)">
+                        <input type="text" id="otp3" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="3" onkeydown="handleBackspace(this, event)">
+                        <input type="text" id="otp4" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="4" onkeydown="handleBackspace(this, event)">
+                    </div>
+                    <p class="text-end mt-2">Haven't received OTP?<a href="#" class="text-danger" id="resendBtn" onclick="ReSendOTP()">Resend Code</a></p>
+                    <div class="d-flex">
+                        <button onclick="VarifyModalClose()" class="btn form-control mt-2"
+                                style="background-color: red;  color: white;">
+                            Close
+                        </button>
+                        <button onclick="varifyopt()" class="btn form-control mt-2"
+                                style="background-color: #1E3A5F;  color: white;">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="VarifyModal1" data-bs-backdrop="static" tabindex="-1" aria-labelledby="ModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                  
+                    <div class="row">
+                        <div class="col-md-6">
+                        <label>Company Name</label>
+                            <input type="text" id="Cname" name="Company Name" class="form-control mandatory" />
+                        </div>
+                        <div class="col-md-6">
+                        <label>State</label>
+                            <input type="text" id="Cstate" name="State" class="form-control mandatory" />
+                        </div>
+                        <div class="col-md-6">
+                        <label>Location</label>
+                            <input type="text" id="Clocation" name="Location" class="form-control mandatory" />
+                        </div>
+                        <div class="col-md-6">
+                        <label>Address</label>
+                            <input type="text" id="Caddess" name="Address" class="form-control mandatory" />
+                        </div>
+                        <div class="col-md-6">
+                            <label>Upload Company Logo</label>
+                            <input type="file" id="uploadfile" class="form-control" />
+                        </div>
+                    </div>
+
+                    
+                   
+                    <div class="d-flex mt-4">
+                        <button onclick="VarifyModalClose2()" class="btn form-control mt-2"
+                                style="background-color: red;  color: white;">
+                            Close
+                        </button>
+                        <button onclick="SaveReg()" class="btn form-control mt-2"
+                                style="background-color: #1E3A5F;  color: white;">
+                            Sign Up For Free Trial
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script type="text/javascript">
+
+
+        function handleInput(element) {
+            element.value = element.value.replace(/[^0-9]/g, '');
+
+            if (element.value.length === 1) {
+                let currentIndex = parseInt(element.getAttribute('data-index'));
+                if (currentIndex < 4) {
+                    let next = element.nextElementSibling;
+                    if (next && next.tagName === "INPUT") {
+                        next.focus();
+                    }
+                }
+            }
+        }
+
+        function handleBackspace(element, event) {
+            if (event.key === "Backspace" && element.value === "") {
+                let currentIndex = parseInt(element.getAttribute('data-index'));
+                if (currentIndex > 1) {
+                    let prevIndex = currentIndex - 1;
+                    let prevInput = document.querySelector(`input[data-index='${prevIndex}']`);
+                    if (prevInput) {
+                        prevInput.focus();
+                    }
+                }
+            }
+        }
+
+    </script>
+ <script src="~/js/Home/Register.js" asp-append-version="true"></script>
+
+</body>
+</html>
