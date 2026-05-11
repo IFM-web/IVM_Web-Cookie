@@ -1,7 +1,7 @@
 ﻿$(document).ready(() => {
     DashboardList();
 })
-//
+
 const DashboardList = async () => {
     document.getElementById("loader").style.display = "flex";
     let EmailId = $("#EmailId").val();
