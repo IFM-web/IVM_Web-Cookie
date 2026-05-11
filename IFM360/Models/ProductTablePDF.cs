@@ -76,7 +76,8 @@ namespace IFM360.Models
                         columns.RelativeColumn(2);    // VehicleNo
                         columns.RelativeColumn(2);    // Invited
                         //columns.RelativeColumn(1);    // Office
-                        columns.RelativeColumn(2);    // Office
+                        columns.RelativeColumn(2);    // image
+                        columns.RelativeColumn(2);    // id
                     });
 
                     // HEADER
@@ -96,6 +97,7 @@ namespace IFM360.Models
                         header.Cell().Border(1).Padding(3).AlignCenter().Text("Invited").FontSize(10).Bold();
                         //header.Cell()   .Border(1).Padding(3).AlignCenter().Text("Office").FontSize(10).Bold();
                         header.Cell()   .Border(1).Padding(3).AlignCenter().Text("Image").FontSize(10).Bold();
+                        header.Cell()   .Border(1).Padding(3).AlignCenter().Text("Id Image").FontSize(10).Bold();
                     });
                     int i = 1;
                     // ROWS
@@ -118,22 +120,40 @@ namespace IFM360.Models
                         i++;
                         table.Cell().Border(1).Padding(3).AlignCenter().Element(cell =>
                         {
-                            if (!string.IsNullOrEmpty(r.Office))
+                            if (!string.IsNullOrEmpty(r.VisitorPhoto))
                             {
 
-                                string base64 = "";
+                                string base64 = r.VisitorPhoto;
 
 
-                                //if (base64.Contains(","))
-                                //    base64 = base64.Split(',')[1];
+								if (base64.Contains(","))
+                                    base64 = base64.Split(',')[1];
 
-                                //var imageBytes = Convert.FromBase64String(base64);
+                                var imageBytes = Convert.FromBase64String(base64);
 
-                               
-                                //cell.Image(imageBytes, ImageScaling.FitArea);
+
+                                cell.Image(imageBytes, ImageScaling.FitArea);
                             }
                         });
-                    }
+
+						table.Cell().Border(1).Padding(3).AlignCenter().Element(cell =>
+						{
+							if (!string.IsNullOrEmpty(r.VisitorId))
+							{
+
+								string base64 = r.VisitorId;
+
+
+								if (base64.Contains(","))
+									base64 = base64.Split(',')[1];
+
+								var imageBytes = Convert.FromBase64String(base64);
+
+
+								cell.Image(imageBytes, ImageScaling.FitArea);
+							}
+						});
+					}
 
                     page.Footer()
             .AlignCenter()

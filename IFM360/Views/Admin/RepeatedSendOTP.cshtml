@@ -51,7 +51,7 @@
 
     </div>
 </div>
-<div class="modal fade" id="VarifyModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="ModalLabel"
+@* <div class="modal fade" id="VarifyModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="ModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -65,6 +65,48 @@
                     <input type="text" id="otp4" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="4" onkeydown="handleBackspace(this, event)">
                 </div>
                 <p class="text-end mt-2">Haven't received OTP?<a href="#" class="text-danger" id="resendBtn" onclick="Resend()">Resend Code</a></p>
+                <div class="d-flex">
+                    <button onclick="VarifyModalClose()" class="btn form-control mt-2"
+                            style="background-color: red;  color: white;">
+                        Close
+                    </button>
+                    <button onclick="varifyopt()" class="btn form-control mt-2"
+                            style="background-color: #1E3A5F;  color: white;">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+
+<div class="modal fade" id="VarifyModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <h3>Please Verify OTP Sent To Your Number</h3>
+
+                <div class="otp d-flex justify-content-between mt-3 mx-2">
+                    <input type="text" id="otp1" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="1" onkeydown="handleBackspace(this, event)">
+                    <input type="text" id="otp2" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="2" onkeydown="handleBackspace(this, event)">
+                    <input type="text" id="otp3" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="3" onkeydown="handleBackspace(this, event)">
+                    <input type="text" id="otp4" maxlength="1" class="form-control text-center" oninput="handleInput(this)" data-index="4" onkeydown="handleBackspace(this, event)">
+                </div>
+                <!-- 🔽 UPDATED PART -->
+                <p class="text-end mt-2">
+                    Haven't received OTP?
+
+                    <!-- Timer -->
+                    <span id="timerText" class="text-primary ms-2"></span>
+
+                    <!-- Resend button (hidden initially) -->
+                    <a href="#" class="text-danger ms-2" id="resendBtn" onclick="Resend()" style="display:none;">
+                        Resend Code
+                    </a>
+                </p>
+                <!-- 🔼 UPDATED PART -->
                 <div class="d-flex">
                     <button onclick="VarifyModalClose()" class="btn form-control mt-2"
                             style="background-color: red;  color: white;">

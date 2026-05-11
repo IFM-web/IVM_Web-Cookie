@@ -156,7 +156,7 @@ const addNewVisitorfinaly = async () => {
     formData.append("VisitorPhotoImageBase64", $("#PhotoImage").val() == undefined ? '' : $("#PhotoImage").val().replace("data:image/png;base64,", ""));
     formData.append("VisitorType", $("#typeofvisitor").val() == undefined ? '' : $("#typeofvisitor").val());
     formData.append("Temperature", $("#txttemperature").val() == undefined ? '' : $("#txttemperature").val());
-    formData.append("LaptopSNo", $("#txtLaptopNumber").val() == undefined ? '' : $("#txtLaptopNumber").val());
+    formData.append("LaptopSNo", $("    #txtLaptopNumber").val() == undefined ? '' : $("#txtLaptopNumber").val());
     formData.append("VehicleNo", $("#Vechicle").val() == undefined ? '' : $("#Vechicle").val());
     formData.append("EmailId", $("#EmailId").val() == undefined ? '' : $("#EmailId").val());
     formData.append("Password", $("#Password").val());

@@ -301,8 +301,10 @@ namespace IFM360.Controllers
                     VehicleNo = item["VehicleNo"].ToString(),
                     Invited = item["WhomToMeetName"].ToString(),
                     Office = item["Office"].ToString(),
+					VisitorPhoto = item["VisitorPhoto"].ToString(), // column name check karo
+					VisitorId = item["VisitorId"].ToString(), // column name check karo
 
-                };
+				};
                 list.Add(data);
                 i++;
 

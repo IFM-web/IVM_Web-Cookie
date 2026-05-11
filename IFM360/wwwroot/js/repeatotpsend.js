@@ -26,6 +26,7 @@
                     console.log(data);
 
                     VarifyModal();
+                    startTimer();
 
                 }
                 else {
@@ -58,7 +59,38 @@
 function VarifyModal() {
     const modal = new bootstrap.Modal(document.getElementById('VarifyModal'));
     modal.show();
+    startTimer(); // 👈 start countdown when modal opens
 
+}
+
+
+let timeLeft = 20;
+let timerInterval;
+
+function startTimer() {
+    const timerText = document.getElementById("timerText");
+    const resendBtn = document.getElementById("resendBtn");
+
+    // clear previous timer if exists
+    if (timerInterval) {
+        clearInterval(timerInterval);
+    }
+
+    resendBtn.style.display = "none";
+    timerText.style.display = "inline";
+
+    timeLeft = 20;
+
+    timerInterval = setInterval(() => {
+        timerText.innerHTML = `Resend in 00:${timeLeft < 10 ? '0' + timeLeft : timeLeft}`;
+        timeLeft--;
+
+        if (timeLeft < 0) {
+            clearInterval(timerInterval);
+            timerText.style.display = "none";
+            resendBtn.style.display = "inline";
+        }
+    }, 1000);
 }
 
 function VarifyModalClose() {
@@ -124,6 +156,7 @@ async function Resend() {
     const data = await response.json();
     console.log(data);
     alert(data);
+    startTimer();
 
 }
 

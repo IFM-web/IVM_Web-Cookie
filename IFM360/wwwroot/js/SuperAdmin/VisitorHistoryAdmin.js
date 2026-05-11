@@ -42,12 +42,12 @@ const VisitorHistoryList = async () => {
                 ["Guest Company"]: e.visitor_company
             }),
          /*   ...(flgs.purpose_flag == 1 && { ["Purpose Of Visit"]: e.Purpose }),*/
-            ...(flgs.Type_Of_Visitor_Flag == 1 && { ["Type Of Visitor"]: e.TypeOfVisitor }),
+            ...(flgs.Type_Of_Visitor_Flag == 1 && { ["Type Of Visitor"]: e.TypeOfVisitor == 'undefined' ? '' : e.TypeOfVisitor == undefined ? '' : e.TypeOfVisitor }),
             ["Host Name"]: e.WhomToMeetName,
             ["Host Phone"]: e.Mobile,
 
             ...(flgs.isCardAllowed == 1 && { ["Card No"]: e.card_id, }),
-            ...(flgs.Temperature == 1 && { Temperature: e.Temperature })
+            ...(flgs.Temperature == 1 && { Temperature: e.Temperature == 'undefined' ? '' : e.Temperature == undefined ? '' : e.Temperature })
             ,
             ["Check In Time"]: e.visitor_checkIn,
             ["Check Out Time"]: e.visitor_checkOut,

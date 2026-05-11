@@ -17,6 +17,8 @@ namespace IFM360.Models
         public string VehicleNo { get; set; }
         public string Invited { get; set; }
         public string Office { get; set; }
+        public string VisitorPhoto { get; set; }
+        public string VisitorId { get; set; }
 
     }
 }
