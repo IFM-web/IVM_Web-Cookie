@@ -24,7 +24,7 @@ const offocelist = () => {
                 <td>${result[i].totalReception || 0}</td>
                 <td>${result[i].creationdate}</td>
                 <td><a href="${localStorage.getItem("Url")}/SuperAdmin/CreateAdminList/${result[i].location_id}"  class="btn btn-success">Click Here</a></td>
-                <td><a href="${localStorage.getItem("Url")}/SuperAdmin/CreateReceptionList/${result[i].location_id}"  class="btn btn-success">Click Here</a></td>
+                <td  style="display:none;"><a href="${localStorage.getItem("Url")}/SuperAdmin/CreateReceptionList/${result[i].location_id}"  class="btn btn-success">Click Here</a></td>
                 <td><a href="${localStorage.getItem("Url")}/SuperAdmin/CompanyList?Id=${result[i].location_id}"  class="btn btn-success">Click Here</a></td>         
           
                 <td> <button class="btn btn-success" onclick="Edit('${result[i].location_id}','${result[i].department_name}')">Edit</button>

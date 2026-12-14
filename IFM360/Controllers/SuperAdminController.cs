@@ -1,6 +1,7 @@
 ﻿using IFM360.AuthFilter;
 using IFM360.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using Newtonsoft.Json;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
@@ -19,10 +20,12 @@ namespace IFM360.Controllers
         private readonly string Emailid;
         private readonly string Password;
        private readonly CookieHelper cookieHelper;
-        public SuperAdminController(CookieHelper _cookieHelper, IHttpContextAccessor _httpContext)
+        private readonly IMemoryCache _cache;
+        public SuperAdminController(CookieHelper _cookieHelper, IHttpContextAccessor _httpContext, IMemoryCache cache)
         {
             var request = _httpContext.HttpContext.Request;
             this.cookieHelper = _cookieHelper;
+            _cache = cache;
             Emailid = _cookieHelper.GetCookie(request, "EmailId");
             Password = _db.GetMD5(_cookieHelper.GetCookie(request, "Password"));
            

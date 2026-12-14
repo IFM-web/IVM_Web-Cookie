@@ -1,12 +1,16 @@
 using IFM360.AuthFilter;
 using IFM360.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using Newtonsoft.Json;
 using System.Data;
 using System.Diagnostics;
+using System.Net;
+using System.Reflection;
 using System.Text.RegularExpressions;
-using System.Web;
 using VMS_Web.Models;
+using static System.Net.WebRequestMethods;
+
 
 namespace IFM360.Controllers
 {
@@ -16,10 +20,12 @@ namespace IFM360.Controllers
         CommanClass comman = new CommanClass();
         db_Utility _Utility = new db_Utility();
         CookieHelper cookieHelper;
-        public HomeController(ILogger<HomeController> logger, CookieHelper cookieHelper)
+        private readonly IMemoryCache _cache;
+        public HomeController(ILogger<HomeController> logger, CookieHelper cookieHelper, IMemoryCache cache)
         {
             _logger = logger;
             this.cookieHelper = cookieHelper;
+            _cache = cache;
         }
 
         public IActionResult Login()
@@ -53,22 +59,39 @@ namespace IFM360.Controllers
                     //    Response.Cookies.Delete(cookie);
                     //}
 
-                 
-                 
+
+
+
+                    //cookieHelper.SetCookie(Response, "EmailId", obj.EmailId);
+                    //cookieHelper.SetCookie(Response, "Password", obj.Password);
+                    //cookieHelper.SetCookie(Response, "CompanyName", dt.Rows[0]["company_name"].ToString());
+                    //string base64 = dt.Rows[0]["company_logo_url"].ToString();
+
+                    //cookieHelper.SetCookie(Response, "Companylogo", base64, false);
+                    //cookieHelper.SetCookie(Response, "adminname", dt.Rows[0]["admin_name"].ToString());
+                    //cookieHelper.SetCookie(Response, "companyid", dt.Rows[0]["company_id"].ToString());
+                    //cookieHelper.SetCookie(Response, "locationid", dt.Rows[0]["location_id"].ToString());
+                    //cookieHelper.SetCookie(Response, "SessionId", dt.Rows[0]["SessionID"].ToString());
+                    //cookieHelper.SetCookie(Response,"UserType", dt.Rows[0]["UserType"].ToString());
+
+                    cookieHelper.ClearAllCookies(Request, Response);
 
                     cookieHelper.SetCookie(Response, "EmailId", obj.EmailId);
                     cookieHelper.SetCookie(Response, "Password", obj.Password);
                     cookieHelper.SetCookie(Response, "CompanyName", dt.Rows[0]["company_name"].ToString());
-                   // cookieHelper.SetCookie(Response, "Companylogo", base64, false);
+
+                    string base64 = dt.Rows[0]["company_logo_url"].ToString();
+                    cookieHelper.SetCookie(Response, "Companylogo", base64, false);
+
                     cookieHelper.SetCookie(Response, "adminname", dt.Rows[0]["admin_name"].ToString());
                     cookieHelper.SetCookie(Response, "companyid", dt.Rows[0]["company_id"].ToString());
                     cookieHelper.SetCookie(Response, "locationid", dt.Rows[0]["location_id"].ToString());
                     cookieHelper.SetCookie(Response, "SessionId", dt.Rows[0]["SessionID"].ToString());
-                    cookieHelper.SetCookie(Response,"UserType", dt.Rows[0]["UserType"].ToString());
-                    
+                    cookieHelper.SetCookie(Response, "UserType", dt.Rows[0]["UserType"].ToString());
+
                     if (dt.Rows[0]["UserType"].ToString() == "Admin")
                     {
-                        return RedirectToAction("Home", "AdminArea");
+                        return RedirectToAction("GraphicalDashboard", "AdminArea");
                     }
                     else if (dt.Rows[0]["UserType"].ToString() == "SuperAdmin")
                     {
@@ -88,6 +111,93 @@ namespace IFM360.Controllers
             }
                 return View();
 
+        }
+        [HttpGet]
+        public async Task<IActionResult> CompanyLogo()
+        {
+            // Browser alag user ke liye purana logo cache na kare
+            Response.Headers["Cache-Control"] = "no-store";
+
+            try
+            {
+                string? companyId = cookieHelper.GetCookie(Request, "companyid");
+                string? email = cookieHelper.GetCookie(Request, "EmailId");
+                string? password = cookieHelper.GetCookie(Request, "Password");
+
+                if (!string.IsNullOrEmpty(companyId) && !string.IsNullOrEmpty(email))
+                {
+                    string key = CompanyLogoHelper.CacheKey(companyId);
+
+                    if (!_cache.TryGetValue(key, out byte[]? bytes))
+                    {
+                        // Cache me nahi hai (app restart / pehli baar): API se logo laao
+                        string apiUrl = $"https://ifm360.in/ivmapi/api/ReceptionLogin/Login?emailID={email}&password={password}";
+                        DataTable dt = await comman.Fill(apiUrl);
+                        if (dt.Rows.Count != 0 && dt.Rows[0][0].ToString() != "fail")
+                        {
+                            bytes = CompanyLogoHelper.ToBytes(dt.Rows[0]["company_logo_url"].ToString());
+                            _cache.Set(key, bytes ?? Array.Empty<byte>(), TimeSpan.FromHours(6));
+                        }
+                    }
+
+                    if (bytes != null && bytes.Length > 0)
+                    {
+                        return File(bytes, CompanyLogoHelper.MimeType(bytes));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "CompanyLogo load failed");
+            }
+
+            // Logo nahi mila to default logo
+            return Redirect(Url.Content("~/upload/logo/logo.png"));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CompanyLogo1()
+        {
+            // Browser alag user ke liye purana logo cache na kare
+            Response.Headers["Cache-Control"] = "no-store";
+
+            try
+            {
+                string? companyId = cookieHelper.GetCookie(Request, "Company_id");
+                string? Empemail = cookieHelper.GetCookie(Request, "EmpEmailId");
+                string? Emppassword = cookieHelper.GetCookie(Request, "Password");
+
+                if (!string.IsNullOrEmpty(companyId) && !string.IsNullOrEmpty(Empemail))
+                {
+                    string key = CompanyLogoHelper.CacheKey(companyId);
+
+                    if (!_cache.TryGetValue(key, out byte[]? bytes))
+                    {
+                        // Cache me nahi hai (app restart / pehli baar): API se logo laao
+                        string apiUrl = $"https://ifm360.in/ivmapi/api/EmployeeModule/EmployeeLogin?EmployeeEmailID={Empemail}&password={Emppassword}";
+
+                     
+                        DataTable dt = await comman.Fill(apiUrl);
+                        if (dt.Rows.Count != 0 && dt.Rows[0][0].ToString() != "fail")
+                        {
+                            bytes = CompanyLogoHelper.ToBytes(dt.Rows[0]["CompanyLogo"].ToString());
+                            _cache.Set(key, bytes ?? Array.Empty<byte>(), TimeSpan.FromHours(6));
+                        }
+                    }
+
+                    if (bytes != null && bytes.Length > 0)
+                    {
+                        return File(bytes, CompanyLogoHelper.MimeType(bytes));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "CompanyLogo load failed");
+            }
+
+            // Logo nahi mila to default logo
+            return Redirect(Url.Content("~/upload/logo/logo.png"));
         }
 
         public IActionResult AdminLogout()
@@ -182,16 +292,44 @@ namespace IFM360.Controllers
         }
 
         #region Register
-     
-        [HttpPost]
-        public JsonResult SendRegisterOTP(string EmailId, string MobileNo)
-        {
 
+        [HttpPost]
+        public async Task<JsonResult> SendRegisterOTP(string EmailId, string MobileNo)
+        {
             int opt = new Random().Next(1000, 9999);
+
+            // OTP Save in Database
             var ds = _Utility.Fill($"udp_InsertRegistrationOTP @Email='{EmailId}',@Mobile='{MobileNo}',@OTP='{opt}'");
 
+            string message = Uri.EscapeDataString($"Your ivm360 Verification Code is {opt}");
 
-            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+            string strUrl = $"https://japi.instaalerts.zone/httpapi/QueryStringReceiver?ver=1.0" +
+                            $"&key=L5qBCsNBy9hDHX4lRO0Sgw==" +
+                            $"&encrpt=0" +
+                            $"&dest=91{MobileNo}" +
+                            $"&send=ITiVMS" +
+                            $"&text={message}";
+            try
+            {
+                ServicePointManager.SecurityProtocol = (SecurityProtocolType)768 | (SecurityProtocolType)3072;
+                WebRequest request = HttpWebRequest.Create(strUrl);
+                HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+                Stream s = (Stream)response.GetResponseStream();
+                StreamReader readStream = new StreamReader(s);
+                string dataString = readStream.ReadToEnd();
+                response.Close();
+                s.Close();
+                readStream.Close();
+                return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    Status = false,
+                    Message = ex.Message
+                });
+            }
         }
         [HttpPost]
         public JsonResult ReSendRegisterOTP(string EmailId, string MobileNo)
@@ -199,12 +337,37 @@ namespace IFM360.Controllers
 
             int opt = new Random().Next(1000, 9999);
             var ds = _Utility.Fill($"udp_ResendRegistrationOTP @Email='{EmailId}',@Mobile='{MobileNo}',@OTP='{opt}'");
+            string message = Uri.EscapeDataString($"Your ivm360 Verification Code is {opt}");
 
+            string strUrl = $"https://japi.instaalerts.zone/httpapi/QueryStringReceiver?ver=1.0" +
+                            $"&key=L5qBCsNBy9hDHX4lRO0Sgw==" +
+                            $"&encrpt=0" +
+                            $"&dest=91{MobileNo}" +
+                            $"&send=ITiVMS" +
+                            $"&text={message}";
+            try
+            {
+                ServicePointManager.SecurityProtocol = (SecurityProtocolType)768 | (SecurityProtocolType)3072;
+                WebRequest request = HttpWebRequest.Create(strUrl);
+                HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+                Stream s = (Stream)response.GetResponseStream();
+                StreamReader readStream = new StreamReader(s);
+                string dataString = readStream.ReadToEnd();
+                response.Close();
+                s.Close();
+                readStream.Close();
+                return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    Status = false,
+                    Message = ex.Message
+                });
+            }
 
-            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
         }
-
-
         public JsonResult VerifyRegistrationOTP(string EmailId, string MobileNo, string otp)
         {
             var ds = _Utility.Fill($"udp_VerifyRegistrationOTP @Email='{EmailId}',@Mobile='{MobileNo}',@OTP='{otp}'");

@@ -1,0 +1,254 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Analytics Dashboard";
+}
+
+
+
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+        <div>
+            <h2>Visitor Graphical Dashboard</h2>
+
+        </div>
+    </div>
+
+
+    <div class="filter-box">
+
+        <div>
+            <label>Month</label>
+            <select id="monthFilter">
+                <option value="0">All Months</option>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Year</label>
+            <select id="yearFilter"></select>
+        </div>
+
+        <div>
+            <label>From Date</label>
+            <input type="date" id="fromDate" />
+        </div>
+
+        <div>
+            <label>To Date</label>
+            <input type="date" id="toDate" />
+        </div>
+
+        <button type="button" onclick="applyFilter()">Apply Filter</button>
+
+    </div>
+
+
+
+    <div class="dashboard-cards">
+
+        <!-- Total Visitors -->
+        <div class="stat-card">
+            <i class="fa-solid fa-users card-icon"></i>
+            <p>Total Entries</p>
+            @*  <p>Visitor </p> *@
+            <h3 id="totalVisitorEntries">0</h3>
+            <span>All visit records</span>
+        </div>
+
+        <!-- Unique Visitors -->
+        <div class="stat-card">
+            <i class="fa-solid fa-user-check card-icon"></i>
+            <p>Unique Visitors</p>
+            <h3 id="uniqueVisitors">0</h3>
+            <span>Distinct visitors</span>
+        </div>
+
+        <!-- Currently Inside -->
+        <div class="stat-card">
+            <i class="fa-solid fa-right-to-bracket card-icon"></i>
+            <p>Currently Inside</p>
+            <h3 id="totalCurrentlyInside">0</h3>
+            <span>Visitors checked in</span>
+        </div>
+
+        <!-- Accepted -->
+        <div class="stat-card">
+            <i class="fa-solid fa-user-plus card-icon"></i>
+            <p>Accepted Visitors</p>
+            <h3 id="totalAcceptedVisitor">0</h3>
+            <span>Visit requests accepted</span>
+        </div>
+
+        <!-- Rejected -->
+        <div class="stat-card">
+            <i class="fa-solid fa-user-minus card-icon"></i>
+            <p>Rejected Visitors</p>
+            <h3 id="totalRejectedVisitor">0</h3>
+            <span>Visit requests rejected</span>
+        </div>
+
+        <!-- Waiting -->
+        <div class="stat-card">
+            <i class="fa-solid fa-clock card-icon"></i>
+            <p>Waiting Visitors</p>
+            <h3 id="totalWaitedVisitor">0</h3>
+            <span>Pending requests</span>
+        </div>
+
+    </div>
+
+    <div class="report-charts">
+
+        <!-- Monthly Visitor Trend -->
+        <div class="report-chart-card">
+
+            <div class="report-chart-header">
+                <h4>📊 Monthly Visitor Trend</h4>
+
+
+            </div>
+
+            <div class="report-chart-container">
+                <canvas id="monthlyVisitorChart"></canvas>
+            </div>
+
+            @*  <div class="peak-info">
+                <span>🏆 Peak Month (Entries): November – 1,100</span>
+                <span>⭐ Peak Month (Unique): November – 900</span>
+            </div> *@
+
+        </div>
+
+        <!-- Visitor Status Distribution -->
+        <div class="report-chart-card">
+
+            <div class="report-chart-header">
+                <h4>Visitor Status Distribution</h4>
+            </div>
+
+            <div class="report-chart-container">
+                <canvas id="visitorStatusChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- First Row: Purpose of Visit + Visitor Types -->
+
+    <div class="bottom-dashboard-row chart-row">
+
+        <!-- Purpose of Visit -->
+        <div class="bottom-card">
+
+            <div class="bottom-card-header">
+                <h4>Purpose of Visit</h4>
+            </div>
+
+            <div id="purposeChartWrapper">
+                <div id="purposeChartContainer">
+                    <canvas id="purposeChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Visitor Types -->
+        <div class="bottom-card">
+
+            <div class="bottom-card-header">
+                <h4>Visitor Types</h4>
+            </div>
+
+            <div class="bottom-chart-container">
+
+                <div class="visitor-type-chart">
+                    <canvas id="visitorTypeCanvas"></canvas>
+                </div>
+
+                <div id="visitorTypeLegend"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- Third Row: Recent Visitors -->
+
+    <div class="bottom-dashboard-row recent-row">
+
+        <div class="bottom-card">
+
+            <div class="bottom-card-header">
+                <h4>Recent Visitors</h4>
+
+                <a href="/AdminArea/Home"
+                   style="font-size:11px; color:#3478e5; text-decoration:none; cursor:pointer;">
+                    View All
+                </a>
+
+            </div>
+
+            <div class="recent-table-wrapper">
+
+                <table class="recent-visitor-table">
+
+                    <thead>
+                        <tr>
+                            <th>Visitor</th>
+                            <th>Purpose</th>
+                            <th>Check-In</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentVisitorTable">
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                Loading...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+</div>
+
+<link rel="stylesheet" href="~/css/GraphicalDashboard.css" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="~/js/AdminArea/GraphicalDashboard.js" asp-append-version="true"></script>
+
+
+
+
+

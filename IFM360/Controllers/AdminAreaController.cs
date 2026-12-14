@@ -12,6 +12,7 @@ using NPOI.XSSF.UserModel;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Data;
 using System.Data.SqlClient;
 using System.Runtime.InteropServices;
@@ -24,12 +25,18 @@ namespace IFM360.Controllers
         db_Utility _db = new db_Utility();
         private readonly string Emailid;
         private readonly string Password;
+        private readonly string CompanyId;
+        private readonly string LocationId;
+        private readonly string UserType;
         readonly CookieHelper cookie;
         public AdminAreaController(CookieHelper cookieHelper,IHttpContextAccessor httpContextAccessor)
         {
             var request = httpContextAccessor.HttpContext.Request;
             Emailid =cookieHelper.GetCookie(request,"EmailId");
             Password = _db.GetMD5(cookieHelper.GetCookie(request, "Password"));
+            CompanyId = cookieHelper.GetCookie(request, "companyid");
+            LocationId = cookieHelper.GetCookie(request, "locationid");
+            UserType = cookieHelper.GetCookie(request, "UserType");
         }
         public IActionResult Home()
         {
@@ -457,6 +464,47 @@ namespace IFM360.Controllers
                                return Json(JsonConvert.SerializeObject(new[] { new { Meassge = (ex.Message) } }));
             }
 
+        }
+
+        public IActionResult GraphicalDashboard()
+        {
+            return View();
+        }
+        public JsonResult GetCompleteVisitorDashboard(DateTime fromDate, DateTime toDate)
+        {
+            if (!int.TryParse(CompanyId, out int companyId))
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Invalid Company ID"
+                });
+            }
+
+            // Single stored procedure call
+            var ds = _db.Fill(
+                $"usp_GetCompleteVisitorDashboard '{fromDate:yyyy-MM-dd}', '{toDate:yyyy-MM-dd}', {companyId}"
+            );
+
+            // Get selected year for Monthly Visitor Trend
+            int year = fromDate.Year;
+
+            // Get Recent Visitors separately
+            var recentVisitorDs = _db.Fill(
+                $"GetRecentVisitor '{CompanyId}'"
+            );
+
+            var result = new
+            {
+                DashboardCards = ds.Tables[0],
+                VisitorStatus = ds.Tables[1],
+                MonthlyVisitorTrend = ds.Tables[2],
+                PurposeOfVisit = ds.Tables[3],
+                VisitorTypeDistribution = ds.Tables[4],
+                RecentVisitors = recentVisitorDs.Tables[0]
+            };
+
+            return Json(JsonConvert.SerializeObject(result));
         }
 
 

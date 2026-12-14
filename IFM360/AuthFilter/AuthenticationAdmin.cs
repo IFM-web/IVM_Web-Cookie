@@ -43,8 +43,8 @@ namespace IFM360.AuthFilter
                     if (res != "fail")
                     {
                         var dt1 = ds.Tables[0];
-                     
-                        
+
+
                         _cookieHelper.SetCookie(response, "isCardAllowed", dt1.Rows[0]["isCardAllowed"].ToString());
                         _cookieHelper.SetCookie(response, "isCompanyAllowed", dt1.Rows[0]["isCompanyAllowed"].ToString());
                         _cookieHelper.SetCookie(response, "purpose_flag", dt1.Rows[0]["purpose_flag"].ToString());
@@ -63,11 +63,13 @@ namespace IFM360.AuthFilter
 
 
                 }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                context.Result = new RedirectToActionResult("Login", "Home", new { Message="Server Side Issue" });
+                context.Result = new RedirectToActionResult(
+                    "Login",
+                    "Home",
+                    new { Message = "Server Side Issue" });
             }
-
         }
     }
     

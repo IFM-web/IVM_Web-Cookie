@@ -321,4 +321,6 @@ const ShowModelOfcheckbox= () => {
 
 //console.log(localStorage.getItem("Companylogo"));
 
-$(".img-fluid ").attr("src", "data:image/png;base64," + localStorage.getItem("Companylogo"));
+//$(".img-fluid ").attr("src", "data:image/png;base64," + localStorage.getItem("Companylogo"));
+// Purane version ka stale logo browser se hata do. Logo ab sirf server (cookie) se render hota hai.
+try { localStorage.removeItem("Companylogo"); } catch (e) { }

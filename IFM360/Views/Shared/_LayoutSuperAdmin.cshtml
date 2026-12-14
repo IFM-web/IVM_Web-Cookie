@@ -41,9 +41,15 @@
 ">
                     <button class="btn btn-danger d-md-none mb-2" onclick="toggleSidebar()">X</button>
 
-                    <a href="#" class="d-block text-center mb-3">
-                        <img src="~/upload/logo/ifmlogo.png" alt="IFM360" class="img-fluid1" style="max-height: 60px;" />
-                    </a>
+                        
+                        <a href="#" class="d-block text-center mb-2">
+                            <img src="@Url.Action("CompanyLogo", "Home")"
+                                 alt="Logo"
+                                 class="img-fluid"
+                                 style="height:70px;width:60%;object-fit:contain;" />
+                        </a>
+
+                        
                     <p class="fs-5 fw-semibold m-0 text-center" style="color:darkslateblue"> <i class="fa fa-user"></i> Welcome <span id="visitorName">@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "adminname")</span></p>
                     
                     <hr style="height: 2px; background-color: #1E3A5F; border: none;" />

@@ -15,8 +15,8 @@ namespace IFM360.AuthFilter
         }
 
   StringBuilder builder1 = new StringBuilder();
-      
-        public  void SetCookie(HttpResponse response, string key, string value, bool encrypt = true)
+
+        public void SetCookie(HttpResponse response, string key, string value, bool encrypt = true)
         {
             string cookieValue = encrypt ? _protector.Protect(value) : value;
 
@@ -34,7 +34,6 @@ namespace IFM360.AuthFilter
 
             response.Cookies.Append(key, cookieValue.ToString(), options);
         }
-
 
         public string? GetCookie(HttpRequest request, string key, bool decrypt = true)
         {

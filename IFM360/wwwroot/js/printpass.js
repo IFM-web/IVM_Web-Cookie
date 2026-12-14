@@ -1,4 +1,5 @@
-﻿window.onload = function () {
+﻿
+window.onload = function () {
     history.pushState(null, "", location.href);
 
     window.onpopstate = function () {
@@ -12,22 +13,45 @@
 
     const printWindow = window.open();
 
-    printWindow.document.write(`
-    <html>
-        <head>
-            <title>Print Visitor Card</title>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-..." crossorigin="anonymous">
-              <style>
-              .col-7{
-                  padding:0 12px;
-              }
-              </style>
-        </head>
-        <body>
-            ${content}
-        </body>
-    </html>
-    `);
+        printWindow.document.write(`
+<html>
+<head>
+    <title>Print Visitor Card</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+
+        body{
+            margin:20px;
+        }
+
+        /* Card Width */
+        .col-7{
+            width:500px !important;
+            max-width:900px !important;
+            flex:0 0 900px !important;
+            margin:auto !important;
+        }
+
+        img{
+            max-width:100%;
+        }
+        .row{
+    margin-left:0 !important;
+    margin-right:0 !important;
+}
+    </style>
+
+</head>
+
+<body>
+${content}
+</body>
+
+</html>
+`);
 
     printWindow.document.close();
 

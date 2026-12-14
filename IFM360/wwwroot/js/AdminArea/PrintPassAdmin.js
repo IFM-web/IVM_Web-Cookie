@@ -1,30 +1,48 @@
 ﻿function PrintPass() {
-    const content = document.getElementById('visitorCard').innerHTML;
 
-    const printWindow = window.open();
+    var content = document.getElementById("visitorCard").outerHTML;
 
-    printWindow.document.write(`<html>
-        <head>
-            <title>Print Visitor Card</title>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-..." crossorigin="anonymous">
-              <style>
-              .col-7{
-                  padding:0 12px;
-              }
-              </style>
-        </head>
-        <body>
-            ${content}
-        </body>
-    </html>`);
+    var w = window.open("", "_blank");
 
-    printWindow.document.close();
+    w.document.write(`
+    <html>
+    <head>
+        <title>Print Visitor Card</title>
 
-    printWindow.focus();
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 
-    // Delay print to allow styles to load
-    setTimeout(() => {
-        printWindow.print();
-        printWindow.close();
-    }, 500); // Wait 0.5 sec to ensure styles are applied
+        ${document.querySelectorAll("style")[0]?.outerHTML || ""}
+
+        <style>
+            body{
+                margin:20px;
+            }
+
+            @@media print{
+                body{
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                }
+            }
+            /* Signature Box */
+#visitorCard{
+    width:850px !important;   /* ya 900px */
+    margin:auto !important;
+}        </style>
+
+    </head>
+
+    <body>
+        ${content}
+    </body>
+    </html>
+    `);
+
+    w.document.close();
+
+    w.onload = function () {
+        w.focus();
+        w.print();
+        w.close();
+    };
 }

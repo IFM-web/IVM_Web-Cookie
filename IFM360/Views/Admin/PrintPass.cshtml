@@ -5,7 +5,7 @@
     @inject IFM360.AuthFilter.CookieHelper cookieHelper
 
 }
-<div class="row px-5 ">
+<div class="row px-7 ">
     
     <div class="top-header text-center">
         <img src="data:image/png;base64,@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "Companylogo",false)" alt="head-logo" class="img-fluid" width="20%">
@@ -33,8 +33,13 @@
             </div>
 
             <div class="row mb-3">
-                <div class="col-12 text-center">IFM 360 Tech Pvt Ltd</div>
+                <div class="col-12 text-center text-uppercase fw-bold">
+                    @cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "CompanyName")
+                </div>
             </div>
+            @* <div class="row mb-3">
+                <div class="col-12 text-center">IFM 360 Tech Pvt Ltd</div>
+            </div> *@
 
             <div class="row">
                 <div class="col-8 text-uppercase pe-0">
@@ -79,16 +84,40 @@
 
 
                 </div>
-                @if (@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "visitor_photo_flag") == "1")
+                @if (cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "visitor_photo_flag") == "1")
                 {
-                    <div class="col-4">
-                        <img id="photo" alt="Photo" class="" width="130" style="height:8rem;">
-                </div>}
-                <div class="d-flex justify-content-between align-items-center">
-                    <img src="~/upload/logo/ivmlogo.jfif" alt="Qr-Code" class="" width="50"> <p>
-                        Powered by IFM360 (www.ifm360.in)
-                    </p>
-                    <img src="~/upload/logo/IFMQRCode.png" alt="Qr-Code" class="" width="50">
+                    <div class="col-4 text-center">
+                        <img id="photo" alt="Photo" width="130" style="height:8rem;" />
+
+                        <!-- Signature Box -->
+
+                        <div class="mt-2"
+                             style="width:130px; height:70px; border:1px solid #000; margin:auto;">
+                        </div>
+                        <div style="font-size:12px; font-weight:bold;">
+                            Signature
+                        </div>
+                    </div>
+                }
+
+                <div class="d-flex align-items-center" style="margin-top:-50px;">
+
+                    <!-- Left QR -->
+                    <div style="width:50px;">
+                        <img src="~/upload/logo/IFMQRCode.jpeg"
+                             alt="QR-Code"
+                             width="50" />
+                    </div>
+
+                    <!-- Center -->
+                    <div class="flex-grow-1 text-center" style="margin-left:-150px">
+                        <div>Powered by
+
+                        <img src="~/upload/logo/NewIVM360.png"
+                             alt="newIVMLogo"
+                             style="height:35px;" />
+                    </div>
+                    </div>
                 </div>
             </div>
 
