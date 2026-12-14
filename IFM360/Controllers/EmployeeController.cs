@@ -142,7 +142,7 @@ namespace IFM360.Controllers
                 }
 
                 DataTable dt = ReadExcel(path);
-
+         
                 string conString = _configuration.GetConnectionString("connect");
 
                 using (SqlConnection con = new SqlConnection(conString))

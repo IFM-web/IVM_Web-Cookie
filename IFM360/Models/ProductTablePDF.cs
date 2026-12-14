@@ -76,8 +76,6 @@ namespace IFM360.Models
                         columns.RelativeColumn(2);    // VehicleNo
                         columns.RelativeColumn(2);    // Invited
                         //columns.RelativeColumn(1);    // Office
-                        columns.RelativeColumn(2);    // image
-                        columns.RelativeColumn(2);    // id
                     });
 
                     // HEADER
@@ -139,7 +137,7 @@ namespace IFM360.Models
 						table.Cell().Border(1).Padding(3).AlignCenter().Element(cell =>
 						{
 							if (!string.IsNullOrEmpty(r.VisitorId))
-							{
+                            {
 
 								string base64 = r.VisitorId;
 
@@ -149,11 +147,11 @@ namespace IFM360.Models
 
 								var imageBytes = Convert.FromBase64String(base64);
 
-
+                               
 								cell.Image(imageBytes, ImageScaling.FitArea);
-							}
-						});
-					}
+                            }
+                        });
+                    }
 
                     page.Footer()
             .AlignCenter()

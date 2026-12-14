@@ -56,7 +56,7 @@ const SendOTP = async () => {
     const Password = $("#Password").val();
     const VisitorMobile = $("#txtphoneno").val();
     const otp_verification_flag = $("#otp_verification_flag").val();
-    
+   
 
     if (VisitorMobile.length == 10) {
         if ($("#EmailId").val() == "") {
@@ -71,18 +71,19 @@ const SendOTP = async () => {
         // ❌ Already check-in → stop
         if (statusData[0].status == "Fail") {
             alert(statusData[0].message);
-            return;
-        }
+                return;
+            }
 
         if (otp_verification_flag == '0') {
             //$("#Loader").show();          
             //$("#continueBtn").hide(); 
-            sessionStorage.setItem("mob", VisitorMobile);
+                sessionStorage.setItem("mob", VisitorMobile);
            
-            window.location.href = localStorage.getItem("Url") + "/Admin/VisitorCheckin"; 
+                window.location.href = localStorage.getItem("Url") + "/Admin/VisitorCheckin";
             //$("#Loader").hide();      
             //$("#continueBtn").show();
-                       
+
+            }
         }
         else {
             //$("#Loader").show();          
@@ -105,7 +106,7 @@ const SendOTP = async () => {
         };
     } else {
         alert("Mobile Number Must be 10 Digits")
-    }  
+    }
 
 }
 

@@ -13,22 +13,22 @@ window.onload = function () {
 
     const printWindow = window.open();
 
-        printWindow.document.write(`
-<html>
-<head>
-    <title>Print Visitor Card</title>
+    printWindow.document.write(`
+    <html>
+        <head>
+            <title>Print Visitor Card</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 
-    <style>
+              <style>
 
         body{
             margin:20px;
         }
 
         /* Card Width */
-        .col-7{
+              .col-7{
             width:500px !important;
             max-width:900px !important;
             flex:0 0 900px !important;
@@ -41,17 +41,17 @@ window.onload = function () {
         .row{
     margin-left:0 !important;
     margin-right:0 !important;
-}
-    </style>
+              }
+              </style>
 
-</head>
+        </head>
 
-<body>
-${content}
-</body>
+        <body>
+            ${content}
+        </body>
 
-</html>
-`);
+    </html>
+    `);
 
     printWindow.document.close();
 

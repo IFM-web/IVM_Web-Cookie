@@ -311,7 +311,7 @@ namespace IFM360.Controllers
 					VisitorPhoto = item["VisitorPhoto"].ToString(), // column name check karo
 					VisitorId = item["VisitorId"].ToString(), // column name check karo
 
-				};
+                };
                 list.Add(data);
                 i++;
 

@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Web;
 using VMS_Web.Models;
 using static System.Net.WebRequestMethods;
 
@@ -59,7 +60,7 @@ namespace IFM360.Controllers
                     //    Response.Cookies.Delete(cookie);
                     //}
 
-
+                 
 
 
                     //cookieHelper.SetCookie(Response, "EmailId", obj.EmailId);
@@ -73,7 +74,7 @@ namespace IFM360.Controllers
                     //cookieHelper.SetCookie(Response, "locationid", dt.Rows[0]["location_id"].ToString());
                     //cookieHelper.SetCookie(Response, "SessionId", dt.Rows[0]["SessionID"].ToString());
                     //cookieHelper.SetCookie(Response,"UserType", dt.Rows[0]["UserType"].ToString());
-
+                 
                     cookieHelper.ClearAllCookies(Request, Response);
 
                     cookieHelper.SetCookie(Response, "EmailId", obj.EmailId);
@@ -88,7 +89,7 @@ namespace IFM360.Controllers
                     cookieHelper.SetCookie(Response, "locationid", dt.Rows[0]["location_id"].ToString());
                     cookieHelper.SetCookie(Response, "SessionId", dt.Rows[0]["SessionID"].ToString());
                     cookieHelper.SetCookie(Response, "UserType", dt.Rows[0]["UserType"].ToString());
-
+                    
                     if (dt.Rows[0]["UserType"].ToString() == "Admin")
                     {
                         return RedirectToAction("GraphicalDashboard", "AdminArea");
@@ -292,10 +293,11 @@ namespace IFM360.Controllers
         }
 
         #region Register
-
+     
         [HttpPost]
         public async Task<JsonResult> SendRegisterOTP(string EmailId, string MobileNo)
         {
+
             int opt = new Random().Next(1000, 9999);
 
             // OTP Save in Database
@@ -320,8 +322,8 @@ namespace IFM360.Controllers
                 response.Close();
                 s.Close();
                 readStream.Close();
-                return Json(JsonConvert.SerializeObject(ds.Tables[0]));
-            }
+            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+        }
             catch (Exception ex)
             {
                 return Json(new
@@ -356,8 +358,8 @@ namespace IFM360.Controllers
                 response.Close();
                 s.Close();
                 readStream.Close();
-                return Json(JsonConvert.SerializeObject(ds.Tables[0]));
-            }
+            return Json(JsonConvert.SerializeObject(ds.Tables[0]));
+        }
             catch (Exception ex)
             {
                 return Json(new

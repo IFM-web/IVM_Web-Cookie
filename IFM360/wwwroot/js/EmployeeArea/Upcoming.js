@@ -18,7 +18,7 @@ const UpcomingDetails = async () => {
         for (var e of data) {
             tr += `
              <tr>
-                        <td>${i++}</td>                        
+                        <td>${i++}</td>
                         <td>
                         ${e.VisitorPhoto==''?'':
                 `<img src="data:image/png;base64,${e.VisitorPhoto}" class="rounded-circle" width="50" height="50" alt="visitor" onclick="showImageModal('data:image/png;base64,${e.VisitorPhoto}')">`}
