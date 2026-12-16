@@ -10,14 +10,14 @@ using IFM360.Models;
 namespace IFM360
 {
 
-    
+
     public class db_Utility
     {
-        ClsUtility util = new ClsUtility(); 
+        ClsUtility util = new ClsUtility();
 
         public readonly string strElect = DbConnect.ConnectionString;
 
-		public string execQuery(string query)
+        public string execQuery(string query)
         {
             using (SqlConnection sqcon = new SqlConnection(DbConnect.ConnectionString))
             {
@@ -96,6 +96,7 @@ namespace IFM360
 
         #region Encrypt
 
+        public string GetMD5(string pas)
         {
             using (var md5 = MD5.Create())
             {
@@ -124,8 +125,8 @@ namespace IFM360
             }
             return strRestrict;
         }
-       
-        
+
+
         public List<SelectListItem> PopulateDropDown(string Query, string select = "")
         {
             DataTable dt = new DataTable();
@@ -160,14 +161,14 @@ namespace IFM360
             return ddl;
         }
 
-        
+
     }
 
     public class ClsUtility
     {
 
 
-     
+
 
         public void WriteLogFile(string LogPath, string Query, string Button, string Page, string IP, string BrowserName, string BrowerVersion, string javascript, string function)
         {
@@ -314,59 +315,57 @@ namespace IFM360
             catch (Exception ex)
             {
                 return ex.Message;
+            }
         }
 
-
-    }
-
-    public class EncryptionHelper
-    {
-
-        private static readonly string base64Key = "3Tm5W1cKj/8ZQ6d0hJHf89b+OQmLpNcHrs5eHspZpE8=";
-        private static readonly byte[] Key = Convert.FromBase64String(base64Key);
-        private static readonly byte[] IV = Encoding.UTF8.GetBytes("1234567890123456");
-        public static string Encrypt(string plainText)
+        public class EncryptionHelper
         {
-            using (Aes aes = Aes.Create())
-            {
-                aes.KeySize = 256;
-                aes.Key = Key;
-                aes.IV = IV;
 
-                using (var encryptor = aes.CreateEncryptor(aes.Key, aes.IV))
-                using (var ms = new MemoryStream())
+            private static readonly string base64Key = "3Tm5W1cKj/8ZQ6d0hJHf89b+OQmLpNcHrs5eHspZpE8=";
+            private static readonly byte[] Key = Convert.FromBase64String(base64Key);
+            private static readonly byte[] IV = Encoding.UTF8.GetBytes("1234567890123456");
+            public static string Encrypt(string plainText)
+            {
+                using (Aes aes = Aes.Create())
                 {
-                    using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
-                    using (var writer = new StreamWriter(cs))
+                    aes.KeySize = 256;
+                    aes.Key = Key;
+                    aes.IV = IV;
+
+                    using (var encryptor = aes.CreateEncryptor(aes.Key, aes.IV))
+                    using (var ms = new MemoryStream())
                     {
-                        writer.Write(plainText);
+                        using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                        using (var writer = new StreamWriter(cs))
+                        {
+                            writer.Write(plainText);
+                        }
+                        return Convert.ToBase64String(ms.ToArray());
                     }
-                    return Convert.ToBase64String(ms.ToArray());
                 }
             }
-        }
 
-        public static string Decrypt(string encryptedText)
-        {
-            using (Aes aes = Aes.Create())
+            public static string Decrypt(string encryptedText)
             {
-                aes.KeySize = 256;
-                aes.Key = Key;
-                aes.IV = IV;
-
-                using (var decryptor = aes.CreateDecryptor(aes.Key, aes.IV))
-                using (var ms = new MemoryStream(Convert.FromBase64String(encryptedText)))
-                using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
-                using (var reader = new StreamReader(cs))
+                using (Aes aes = Aes.Create())
                 {
-                    return reader.ReadToEnd();
+                    aes.KeySize = 256;
+                    aes.Key = Key;
+                    aes.IV = IV;
+
+                    using (var decryptor = aes.CreateDecryptor(aes.Key, aes.IV))
+                    using (var ms = new MemoryStream(Convert.FromBase64String(encryptedText)))
+                    using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+                    using (var reader = new StreamReader(cs))
+                    {
+                        return reader.ReadToEnd();
+                    }
                 }
             }
+
         }
+
 
     }
-
-   
-}
 }
 
