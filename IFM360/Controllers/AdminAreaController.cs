@@ -17,6 +17,9 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Security.Cryptography;
+using System.Xml.Linq;
+using Microsoft.AspNetCore.Authorization;
 namespace IFM360.Controllers
 {
     [ServiceFilter(typeof(AuthenticationAdmin))]
@@ -33,7 +36,8 @@ namespace IFM360.Controllers
         {
             var request = httpContextAccessor.HttpContext.Request;
             Emailid =cookieHelper.GetCookie(request,"EmailId");
-            Password = _db.GetMD5(cookieHelper.GetCookie(request, "Password"));
+            var pwd = cookieHelper.GetCookie(request, "Password");
+            Password = string.IsNullOrEmpty(pwd) ? "" : _db.GetMD5(pwd);
             CompanyId = cookieHelper.GetCookie(request, "companyid");
             LocationId = cookieHelper.GetCookie(request, "locationid");
             UserType = cookieHelper.GetCookie(request, "UserType");
@@ -506,6 +510,48 @@ namespace IFM360.Controllers
 
             return Json(JsonConvert.SerializeObject(result));
         }
+        internal static string HashToken(string token) =>
+            Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+
+        // Naya random token banata hai, hash XML mein jodta hai, aur link deta hai
+        private string NewImageLink(int visitorId, string type, XElement tokens)
+        {
+            string token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+            tokens.Add(new XElement("i",
+                new XAttribute("h", HashToken(token)),
+                new XAttribute("v", visitorId),
+                new XAttribute("t", type)));
+
+            // Local par localhost ka link
+            if (Request.Host.Host == "localhost")
+                return Url.Action("OpenVisitorImage", "VisitorImage", new { token }, Request.Scheme);
+
+            // Live par IVMCore ke saath
+            return $"https://ifm360.in/IVMCore/VisitorImage/OpenVisitorImage?token={token}";
+        }
+
+        // PDF banate waqt call hota hai - login zaroori hai
+        [HttpPost]
+        public IActionResult CreateVisitorImageLinks([FromBody] List<int> visitorIds)
+        {
+            if (string.IsNullOrEmpty(Emailid) || string.IsNullOrEmpty(Password)) return Unauthorized();
+            if (visitorIds == null || visitorIds.Count == 0) return BadRequest();
+
+            var tokens = new XElement("r");
+            var links = visitorIds.Distinct().Select(id => new
+            {
+                VisitorId = id,
+                IdLink = NewImageLink(id, "ID", tokens),
+                PhotoLink = NewImageLink(id, "PHOTO", tokens)
+            }).ToList();
+
+            var ds = _db.Fill($"exec udp_CreateVisitorImageTokens @BranchEmail='{Emailid.Replace("'", "''")}',@BranchPassword='{Password.Replace("'", "''")}',@Tokens=N'{tokens.ToString(SaveOptions.DisableFormatting)}'");
+            if (Convert.ToInt32(ds.Tables[0].Rows[0]["Inserted"]) == 0) return Unauthorized();
+
+            return Json(JsonConvert.SerializeObject(links));
+        }
+
+        // PDF ke link se khulta hai - login nahi, sirf valid token
 
 
     }

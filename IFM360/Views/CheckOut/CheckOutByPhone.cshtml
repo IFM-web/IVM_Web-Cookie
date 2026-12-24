@@ -12,7 +12,10 @@
     </div>
     <div class="top-header text-center mt-2">
         
-        <img src="data:image/png;base64,@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "Companylogo", false)" alt="head-logo" class="img-fluid" width="20%">
+        <img src="@Url.Action("CompanyLogo", "Home")"
+             alt="Logo"
+             class="img-fluid"
+             style="height:70px;width:60%;object-fit:contain;" />
     </div>
     <div id="checkDetails">
     </div>

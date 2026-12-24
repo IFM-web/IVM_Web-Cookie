@@ -39,7 +39,11 @@
 </style>
 <div class="row px-5">
     <div class="top-header text-center mt-5">
-        <img src="data:image/png;base64,@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "Companylogo", false)" alt="head-logo" class="img-fluid" width="20%">
+        @* <img src="data:image/png;base64,@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "Companylogo", false)" alt="head-logo" class="img-fluid" width="20%"> *@
+        <img src="@Url.Action("CompanyLogo", "Home")"
+             alt="Logo"
+             class="img-fluid"
+             style="height:70px;width:60%;object-fit:contain;" />
     </div>
     <div class="header text-center mb-2">
         <h2>@cookieHelper.GetCookie(httpContextAccessor.HttpContext.Request, "CompanyName") Welcomes You!</h2>

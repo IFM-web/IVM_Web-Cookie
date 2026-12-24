@@ -5,33 +5,33 @@
 }
 
 
-
-
-
 <div class="gy-0 m-0 mx-3">
     <div class="row my-3 ">
-        <h3 class="text-center">Visitor History</h3>
+        <h3 class="text-center my-3">Visitor History</h3>
 
+        <div class="row g-3 align-items-end">
+            <div class="col-6 col-md-3">
+                <label class="form-label" for="startDate">From Date</label>
+                <input type="date" class="form-control" id="startDate" />
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label" for="endDate">To Date</label>
+                <input type="date" class="form-control" id="endDate" />
+            </div>
+            <div class="col-auto">
+                <button type="button" class="btn btn-success px-4" onclick="VisitorHistoryList()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" id="filterInput" placeholder="Search Here.." />
+            </div>
+            <div class="col-auto">
+                <button type="button" class="btn btn-success px-4" onclick="GenerateVisitorHistoryPDF()">Export to Pdf</button>
+            </div>
+        </div>
 
-
-        <div class="col-md-3">
-            <label class="form-label">From Date </label>
-            <input type="date" class="form-control" id="startDate" />
-        </div>
-        <div class="col-md-3">
-            <label class="form-label">To Date </label>
-            <input type="date" class="form-control" id="endDate" />
-        </div>
-        <div class="col-1 pt-4">
-            <button type="button" class="btn btn-success form-control mt-2" onclick="VisitorHistoryList()">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-        </div>
-        <div class="col-md-3 mt-4">
-            <input type="text" class="form-control" id="filterInput" placeholder="Search Here.." />
-        </div>
-
-    <div class="col-12 mt-4" id="Printdiv"></div>
+        <div class="mt-4 table-responsive" id="Printdiv"></div>
     </div>
             <!-- Image View Modal -->
             <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
@@ -49,5 +49,9 @@
 
 </div>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
 <script src="~/js/AdminArea/VisitorHistoryAdmin.js" asp-append-version="true"></script>
+
 
