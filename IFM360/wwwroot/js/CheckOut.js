@@ -22,6 +22,7 @@ const SearchPhone = async () => {
             }
             else if (data[0].status == "success") {
                 $(".ShowSection").addClass("d-none");
+                
                 showdetails(data[0], "mobileNo", PhoneNo);
                 
             }
@@ -83,6 +84,7 @@ const SearchCard = async () => {
 function showdetails(data, type, phone) {
     const Masking_Flag = $("#Masking_Flag").val();
     console.log(data);
+    const IsIdDelete = data.IsIdDelete;
     let details = ` <div class="card shadow-sm border-1 rounded-3 p-3 mb-4 text-center" id="detailcard">
         <div class="row align-items-center">
             <div class="col-md-3">
@@ -101,9 +103,10 @@ function showdetails(data, type, phone) {
                
 
             </div>
+
             <div class="d-flex justify-content-end">
              <button class="btn mx-2" style="background-color: #1E3A5F;  color: white;" onclick="Notme()">Not me</button>
-             <button class="btn" style="background-color: #1E3A5F;  color: white;" onclick="CheckOut('${type}','${phone}')">Check Out</button>
+             <button class="btn" style="background-color: #1E3A5F;  color: white;" onclick="CheckOut('${type}','${phone}',${IsIdDelete})">Check Out</button>
              <div>
         </div>
     </div>`;
@@ -116,9 +119,15 @@ function Notme() {
 
 }
 
-const CheckOut = async (type, CardNo) => {
+
+const CheckOut = async (type, CardNo, IsIdDelete) => {
+
     const EmailId = $("#EmailId").val();
     const Password = $("#Password").val();
+
+    // Checkbox checked = 1, unchecked = 0
+    
+
     let typeName;
 
     if (type == "cardNo") {
@@ -128,17 +137,26 @@ const CheckOut = async (type, CardNo) => {
         typeName = "CheckOutByPhoneNo";
     }
 
-    fetch(`https://ifm360.in/ivmapi/api/Checkout/${typeName}?emailID=${EmailId}&password=${Password}&${type}=${CardNo}`)
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-            if (data[0].status == "fail") {
-                alert(data[0].message)
-            }
-            else if (data[0].status == "success") {
-                alert(data[0].message)
-                window.location.href = localStorage.getItem("Url") +'/Admin/Index'
-            }
-        })
-        .catch(error => console.error("Error:", error));
-}
+    const url = `https://ifm360.in/ivmapi/api/Checkout/${typeName}?emailID=${encodeURIComponent(EmailId)}&password=${encodeURIComponent(Password)}&${type}=${encodeURIComponent(CardNo)}&IsIdDelete=${IsIdDelete}`;
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        console.log(data);
+
+        if (data[0].status == "fail") {
+            alert(data[0].message);
+        }
+        else if (data[0].status == "success") {
+            alert(data[0].message);
+
+            window.location.href =
+                localStorage.getItem("Url") + '/Admin/Index';
+        }
+
+    }
+    catch (error) {
+        console.error("Error:", error);
+    }
+};

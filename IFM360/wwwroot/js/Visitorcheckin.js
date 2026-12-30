@@ -134,6 +134,7 @@ const addNewVisitorfinaly = async () => {
         return;
     }
     var chekbox = $("#terms").val();
+    var checkbox2 = $("#concern").is(":checked") ? 1 : 0;
     if (chekbox != undefined) {
         if (!$("#terms").is(":checked")) {
 
@@ -141,6 +142,8 @@ const addNewVisitorfinaly = async () => {
             return;
         }
     }
+  
+  
     document.getElementById("loader").style.display = "flex";
     let formData = new FormData();
 
@@ -160,6 +163,7 @@ const addNewVisitorfinaly = async () => {
     formData.append("VehicleNo", $("#Vechicle").val() == undefined ? '' : $("#Vechicle").val());
     formData.append("EmailId", $("#EmailId").val() == undefined ? '' : $("#EmailId").val());
     formData.append("Password", $("#Password").val());
+    formData.append("IsIdDelete", checkbox2);
 
     const formObject = Object.fromEntries(formData.entries());
     const formJSON = JSON.stringify(formObject);

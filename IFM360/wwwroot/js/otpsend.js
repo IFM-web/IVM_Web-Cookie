@@ -50,65 +50,72 @@
 
 //}
 
+
 const SendOTP = async () => {
 
     const EmailId = $("#EmailId").val();
     const Password = $("#Password").val();
     const VisitorMobile = $("#txtphoneno").val();
     const otp_verification_flag = $("#otp_verification_flag").val();
-   
 
     if (VisitorMobile.length == 10) {
-        if ($("#EmailId").val() == "") {
+
+        if (EmailId == "") {
             alert("Session Expired, Please Login Again !!");
             window.location.reload();
+            return;
         }
 
-        // 🔥 COMMON STATUS CHECK (dono condition ke liye)
-        const statusResponse = await fetch(`https://ifm360.in/ivmapi/api/FirstTimeVisitor/VisitorCheckoutStatus?emailID=${EmailId}&password=${Password}&MobileNo=${VisitorMobile}`);
+        // Common Status Check
+        const statusResponse = await fetch(
+            `https://ifm360.in/ivmapi/api/FirstTimeVisitor/VisitorCheckoutStatus?emailID=${encodeURIComponent(EmailId)}&password=${encodeURIComponent(Password)}&MobileNo=${encodeURIComponent(VisitorMobile)}`
+        );
+
         const statusData = await statusResponse.json();
 
-        // ❌ Already check-in → stop
+        // Already Check-in → Stop
         if (statusData[0].status == "Fail") {
             alert(statusData[0].message);
-                return;
-            }
+            return;
+        }
 
         if (otp_verification_flag == '0') {
-            //$("#Loader").show();          
-            //$("#continueBtn").hide(); 
-                sessionStorage.setItem("mob", VisitorMobile);
-           
-                window.location.href = localStorage.getItem("Url") + "/Admin/VisitorCheckin";
-            //$("#Loader").hide();      
-            //$("#continueBtn").show();
 
-            }
+            sessionStorage.setItem("mob", VisitorMobile);
+
+            window.location.href =
+                localStorage.getItem("Url") + "/Admin/VisitorCheckin";
+
         }
         else {
-            //$("#Loader").show();          
-            //$("#continueBtn").hide(); 
 
-            const response = await fetch(`https://ifm360.in/ivmapi/api/FirstTimeVisitor/SendOTP?emailID=${EmailId}&password=${Password}&MobileNo=${VisitorMobile}`);
+            const response = await fetch(
+                `https://ifm360.in/ivmapi/api/FirstTimeVisitor/SendOTP?emailID=${encodeURIComponent(EmailId)}&password=${encodeURIComponent(Password)}&MobileNo=${encodeURIComponent(VisitorMobile)}`
+            );
+
             const data = await response.json();
-            //$("#Loader").hide();      
-            //$("#continueBtn").show();
 
             if (data == "OTP Send Sucessfully !!") {
-                console.log(data);
 
+                console.log(data);
                 VarifyModal();
 
             }
             else {
                 alert(data);
             }
-        };
-    } else {
-        alert("Mobile Number Must be 10 Digits")
-    }
+        }
 
-}
+    }
+    else {
+        alert("Mobile Number Must be 10 Digits");
+    }
+};
+
+
+    
+    
+
 
 
 function VarifyModal() {

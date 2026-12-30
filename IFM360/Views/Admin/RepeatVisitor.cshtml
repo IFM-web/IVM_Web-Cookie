@@ -255,21 +255,38 @@
                         </div>
                     }
                     </div>
-                    if (ViewBag.disclaimer_flag == "1")
-                    {
-                        <div class="col-md-12 mb-4   d-flex">
-                       <input type="checkbox" id="terms" style="width: 20px;" />                  
-                       
-                        <p class="checkbox-text mt-3" style="margin-left:10px; "  >
-                            By clicking the checkbox you accept all <a  style="cursor:pointer; text-decoration:underline;color:blue" onclick="ShowModelOfcheckbox()">  terms and conditions.</a>
-                                       
-                        </p> 
-                              
-                  
-                                
-                </div>
-                       
-                    }
+                   
+@if (ViewBag.disclaimer_flag == "1")
+{
+    <div class="col-md-12 mb-4">
+
+        <!-- First Checkbox -->
+        <div class="d-flex align-items-start mb-3">
+            <input type="checkbox" id="terms"
+                   style="width: 20px; margin-top: 5px;" />
+
+            <p class="checkbox-text mb-0" style="margin-left:10px;">
+                By clicking the checkbox you accept all
+                <a style="cursor:pointer; text-decoration:underline; color:blue;"
+                   onclick="ShowModelOfcheckbox()">
+                    terms and conditions.
+                </a>
+            </p>
+        </div>
+
+        <!-- Second Checkbox -->
+        <div class="d-flex align-items-start">
+            <input type="checkbox" id="concern"
+                   style="width: 20px; margin-top: 5px;" />
+
+            <p class="checkbox-text mb-0" style="margin-left:10px;">
+                 They are authorized to delete my data after Checkout.
+            </p>
+        </div>
+
+    </div>
+}}
+
                 }
 
                 <div class="col-md-6 my-3">

@@ -204,6 +204,8 @@ const addNewVisitorfinaly = async () => {
         alert("You must agree to the terms before submitting.");
         return;
     }
+    var checkbox2 = $("#concern").is(":checked") ? 1 : 0;
+
     if ($("#EmailId").val() == "") {
         alert("Session Expired, Please Login Again !!");
         window.location.reload();
@@ -227,7 +229,7 @@ const addNewVisitorfinaly = async () => {
     formData.append("VehicleNo", $("#Vechicle").val() == undefined ? '' : $("#Vechicle").val());
     formData.append("EmailId", $("#EmailId").val());
     formData.append("Password", $("#Password").val());
-
+    formData.append("IsIdDelete", checkbox2);
     const formObject = Object.fromEntries(formData.entries());
     const formJSON = JSON.stringify(formObject);
     sessionStorage.setItem("Userdata", formJSON);
